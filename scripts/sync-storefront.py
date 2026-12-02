@@ -97,9 +97,9 @@ def update_feed(root, before, after, changed):
         old = before.get(sku, {})
         prior = saved.get(sku)
         # Honour exclusions and custom feed prices already set by the store owner.
-        if prior is None and old:
-            continue
         price = kit.get("price")
+        if prior is None and old and (old.get("price") or not price):
+            continue
         if not prior and (not price or not kit.get("image")):
             continue
         row = dict(prior or {})
