@@ -3,44 +3,19 @@ import argparse
 import csv
 import filecmp
 import json
-import re
 import shutil
 import tempfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
-from urllib.request import urlopen
 from zipfile import ZipFile
 
 from PIL import Image, ImageOps
 
-SHOP = "https://jr-kits-dar-matchday.lovelyaura32.chatgpt.site"
 PUBLIC = "https://jrkits.github.io/store/"
 FEED = "meta-catalog-feed.csv"
 WEB = {"index.html", "catalog.json", "store.js", "store.css", "wardrobe.js", "wardrobe.css",
        "offline.js", "launch.js", "kit-mark.svg"}
 STANDARD_CATEGORY = "Apparel & Accessories > Clothing > Activewear > Sports Jerseys"
-
-
-def download(target):
-    base = SHOP + "/downloads/"
-    with urlopen(base + "JR-Kits-Storefront.zip/", timeout=120) as response:
-        first = response.read(4)
-        if first == b"PK\x03\x04":
-            with target.open("wb") as out:
-                out.write(first)
-                shutil.copyfileobj(response, out)
-            return
-        page = (first + response.read(200000)).decode()
-    match = re.search(r"const\s+parts\s*=\s*(\[[^\]]+\])", page)
-    if not match:
-        raise ValueError("The published download has no ZIP part list.")
-    parts = json.loads(match[1])
-    if not parts or parts != [f"jr-kits-{i:02}.part" for i in range(1, len(parts)+1)]:
-        raise ValueError("Invalid ZIP part list.")
-    with target.open("wb") as out:
-        for name in parts:
-            with urlopen(base + name, timeout=120) as stream:
-                shutil.copyfileobj(stream, out)
 
 
 def unpack(archive, stage):
@@ -152,11 +127,8 @@ def sync(root, archive, stage):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--zip", type=Path, help="Use a downloaded JR Kits website ZIP")
+    parser.add_argument("--zip", required=True, type=Path, help="Use a downloaded JR Kits website ZIP")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
-        archive = args.zip or tmp/"shop.zip"
-        if not args.zip:
-            download(archive)
-        sync(Path(__file__).resolve().parents[1], archive, tmp/"stage")
+        sync(Path(__file__).resolve().parents[1], args.zip, tmp/"stage")

@@ -2,6 +2,7 @@ import { setupWardrobe } from './wardrobe.js';
 
 const page = new URLSearchParams(location.search);
 const wardrobePage = page.get('view') === 'wardrobe';
+const specialRack = page.get('rack') === 'special';
 const personal = page.get('rack') === 'mine';
 
 const get = id => document.getElementById(id);
@@ -16,7 +17,7 @@ if (wardrobePage) {
   get('focus-search').hidden = true;
   get('skip').href = '#rack-scroll';
   get('skip').textContent = 'Skip to jerseys';
-  document.title = (personal ? 'My Wardrobe' : 'The Barcelona Wardrobe') + ' | JR KITS';
+  document.title = (personal ? 'My Wardrobe' : specialRack ? 'Special Jersey Wardrobe' : 'The Barcelona Wardrobe') + ' | JR KITS';
 }
 
 function element(tag, text, className) {
@@ -129,6 +130,24 @@ async function start() {
     noticeTimer = setTimeout(() => { notice.hidden = true; }, showBag ? 7000 : 3400);
   }
 
+  function slideUrl(item) {
+    if (item.href) return item.href;
+    const query = new URLSearchParams();
+    if (item.kit) query.set('kit', item.kit);
+    else {
+      query.set('collection', item.category || 'All');
+      if (item.team) query.set('team', item.team);
+      if (item.type) query.set('type', item.type);
+    }
+    return './index.html?' + query.toString() + (item.kit ? '' : '#catalogue');
+  }
+  const panel = get('hero-panel');
+  const carousel = panel.parentElement;
+  const heroImage = get('hero-image');
+  const selector = get('slide-select');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let hovered = false;
+  let focused = false;
   function showSlide(index) {
     slide = (index + hero.length) % hero.length;
     const item = hero[slide];
@@ -136,35 +155,50 @@ async function start() {
     get('hero-title').textContent = item.title;
     get('hero-text').textContent = item.text;
     get('hero-shop').textContent = item.cta;
-    get('hero-shop').href = item.href ?? '#catalogue';
-    get('hero-panel').dataset.theme = item.theme ?? '';
-    get('hero-image').src = asset(item.img);
-    get('hero-image').alt = item.title;
-    get('hero-panel').style.setProperty('--hero-image', 'url("' + asset(item.img) + '")');
-    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === slide)));
+    get('hero-shop').href = slideUrl(item);
+    const second = get('hero-second');
+    second.hidden = !item.secondary;
+    if (item.secondary) {
+      second.textContent = item.secondary.cta;
+      second.href = slideUrl(item.secondary);
+    }
+    panel.dataset.theme = item.theme;
+    heroImage.srcset = asset(item.mobileImg) + ' 680w, ' + asset(item.img) + ' 1440w';
+    heroImage.src = asset(item.img);
+    heroImage.alt = item.alt || item.title;
+    selector.value = String(slide);
+    get('slide-count').textContent = (slide+1) + ' / ' + hero.length;
+    if (!still.matches) heroImage.animate([{opacity:.72},{opacity:1}], {duration:240});
   }
-
   function resetTimer() {
     clearInterval(timer);
-    if (!paused && !document.hidden) timer = setInterval(() => showSlide(slide + 1), 4000);
+    if (!wardrobePage && !paused && !document.hidden && !focused && !hovered) timer = setInterval(() => showSlide(slide + 1), 7000);
   }
-
-  function changeSlide(index) {
-    showSlide(index);
-    resetTimer();
-  }
-
+  function changeSlide(index) { showSlide(index); resetTimer(); }
   function renderPause() {
-    get('pause').textContent = paused ? '▶' : 'Ⅱ';
+    get('pause').dataset.paused = String(paused);
     get('pause').setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
   }
-
-  const dots = hero.map((item, i) => {
-    const dot = button('', () => changeSlide(i));
-    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + item.title);
-    get('hero-dots').append(dot);
-    return dot;
-  });
+  hero.forEach((item,i) => selector.add(new Option(item.title,i)));
+  selector.onchange = () => changeSlide(Number(selector.value));
+  carousel.onfocusin = () => { focused = true; resetTimer(); };
+  carousel.onfocusout = event => { focused = carousel.contains(event.relatedTarget); resetTimer(); };
+  carousel.onpointerenter = event => { hovered = event.pointerType === 'mouse'; resetTimer(); };
+  carousel.onpointerleave = () => { hovered = false; resetTimer(); };
+  let startPoint;
+  heroImage.draggable = false;
+  heroImage.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    startPoint = {x:e.clientX,y:e.clientY};
+    heroImage.setPointerCapture(e.pointerId);
+  };
+  heroImage.onpointercancel = () => {startPoint = null;};
+  heroImage.onpointerup = e => {
+    if (!startPoint) return;
+    const dx = e.clientX-startPoint.x;
+    if (Math.abs(dx)>38 && Math.abs(dx)>Math.abs(e.clientY-startPoint.y)) changeSlide(slide+(dx<0 ? 1 : -1));
+    startPoint = null;
+  };
   showSlide(0);
   renderPause();
   if (!wardrobePage) {
@@ -215,8 +249,9 @@ async function start() {
       case 'Club Kits': return clubs.includes(kit.club) || kit.category === key;
       case 'International Kits': return nations.includes(kit.club) || kit.category === key;
       case 'Vintage': return kit.vintage === true;
-      case 'Special / Retro': return kit.category === key && !kit.vintage;
-      case 'Training Kits': case 'Training': return ['Training Kit', 'Track Top'].includes(kit.type) || /training/i.test(kit.subtitle);
+      case 'Special / Retro': return (kit.category === key || kit.side === 'Special') && !kit.vintage;
+      case 'Training Kits': case 'Training': return kit.type === 'Training Kit';
+      case 'Track Tops': return kit.type === 'Track Top';
       case 'Kits & Jerseys': return ['Short Sleeve', 'Long Sleeve', 'Kids Kit'].includes(kit.type);
       case 'Sleeveless': return kit.type === 'Training Kit' && /vest|sleeveless|tank/i.test(kit.subtitle);
       case 'Short Sleeves': return kit.type === 'Short Sleeve';
@@ -282,24 +317,36 @@ async function start() {
     renderCatalogue();
   }
 
-  function browse(collection = 'All', selectedTeam = 'All') {
+  function browse(collection = 'All', selectedTeam = 'All', selectedType = 'All') {
     category = collection;
     team.value = selectedTeam;
-    type.value = 'All';
+    type.value = selectedType;
     availability.value = 'All';
     search.value = '';
     filtersChanged();
   }
 
   if (!wardrobePage) {
-    get('shop').onclick = () => browse();
-    get('dar').onclick = () => browse('Dar clubs');
-  } else {
-    get('dar').href = './?collection=dar#catalogue';
+    for (const [link,collection] of [['shop','All'],['dar','Dar clubs']]) {
+      get(link).onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        browse(collection);
+        get('catalogue').scrollIntoView();
+      };
+    }
   }
-  get('hero-shop').onclick = () => {
-    if (!hero[slide].href) browse(hero[slide].category, hero[slide].team ?? 'All');
-  };
+  function activateSlide(event, item) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || item.href) return;
+    event.preventDefault();
+    if (item.kit && byId.has(item.kit)) openKit(byId.get(item.kit));
+    else {
+      browse(item.category,item.team,item.type);
+      get('catalogue').scrollIntoView();
+    }
+  }
+  get('hero-shop').onclick = event => activateSlide(event, hero[slide]);
+  get('hero-second').onclick = event => activateSlide(event, hero[slide].secondary);
   get('clear').onclick = () => browse();
   get('focus-search').onclick = () => {
     get('catalogue').scrollIntoView();
@@ -590,14 +637,18 @@ async function start() {
     }
   };
 
-  const wardrobe = setupWardrobe({ get, element, button, photo, products, sizes, teamOrder: catalogue.wardrobes.Barcelona, openKit, addLines,
+  const wardrobe = setupWardrobe({ get, element, button, photo, products, sizes, specialRack, teamOrder: specialRack ? catalogue.wardrobes.Special : catalogue.wardrobes.Barcelona, openKit, addLines,
     notify, onBag: openBag, wardrobePage, personal });
   updateBagCount();
   if (!wardrobePage) {
     get('latest-grid').replaceChildren(...catalogue.wardrobes.Barcelona.map(id => byId.get(id)).filter(kit => kit?.feature).map(renderCard));
-    if (page.get('collection') === 'dar') browse('Dar clubs');
-    else if (page.get('collection') === 'new-photos') browse('New photos');
-    else renderCatalogue();
+    if (page.has('collection')) {
+      const value = page.get('collection');
+      const selected = value === 'dar' ? 'Dar clubs' : value === 'new-photos' ? 'New photos' : value;
+      const teamValue = [...team.options].find(option => option.value === page.get('team'))?.value;
+      const typeValue = kitTypes.find(item => item.key === page.get('type'))?.key;
+      browse(collections.some(([key]) => key === selected) ? selected : 'All', teamValue, typeValue);
+    } else renderCatalogue();
     const linkedKit = byId.get(page.get('kit'));
     if (linkedKit) openKit(linkedKit);
   }
