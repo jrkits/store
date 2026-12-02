@@ -1,0 +1,39 @@
+name: Sync JR Kits storefront
+on:
+  workflow_dispatch:
+  push:
+    branches: [setup/jr-kits-storefront-sync]
+    paths:
+      - .github/workflows/sync-storefront.yml
+      - scripts/sync-storefront.py
+permissions:
+  contents: write
+concurrency:
+  group: jr-kits-storefront-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/sync-storefront.py
+      - name: Save the updated shop on a review branch
+        shell: bash
+        run: |
+          set -eu
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The shop already matches the published version." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="sync/jr-kits-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if [ "$GITHUB_REF_NAME" = "setup/jr-kits-storefront-sync" ]; then branch="$GITHUB_REF_NAME"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync published JR Kits storefront and Meta catalogue"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "[Review and publish the synced shop](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
