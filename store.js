@@ -327,7 +327,7 @@ async function start() {
   }
 
   if (!wardrobePage) {
-    for (const [link,collection] of [['shop','All'],['dar','Dar clubs']]) {
+    for (const [link,collection] of [['shop','All'],['latest-shop','All'],['dar','Dar clubs']]) {
       get(link).onclick = event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -641,7 +641,20 @@ async function start() {
     notify, onBag: openBag, wardrobePage, personal });
   updateBagCount();
   if (!wardrobePage) {
-    get('latest-grid').replaceChildren(...catalogue.wardrobes.Barcelona.map(id => byId.get(id)).filter(kit => kit?.feature).map(renderCard));
+    const candidates = products.filter(kit => kit.image && kit.stock !== 'out');
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    const featuredTeams = new Set();
+    const featured = [];
+    for (const kit of candidates) {
+      if (featuredTeams.has(kit.club)) continue;
+      featuredTeams.add(kit.club);
+      featured.push(kit);
+      if (featured.length === 6) break;
+    }
+    get('latest-grid').replaceChildren(...featured.map(renderCard));
     if (page.has('collection')) {
       const value = page.get('collection');
       const selected = value === 'dar' ? 'Dar clubs' : value === 'new-photos' ? 'New photos' : value;

@@ -128,8 +128,8 @@
 #detail-dialog .dialog-head h2 { position:absolute; width:1px; height:1px; clip-path:inset(100%); overflow:hidden; }
 #detail-dialog .dialog-head button { position:absolute; right:14px; top:14px; border-radius:50%; z-index:2; background:white; }
 .detail-grid { grid-template-columns:minmax(0,1.28fr) minmax(0,1fr); align-items:center; gap:clamp(18px,2.3vw,30px); }
-.gallery-frame { position:relative; overflow:hidden; border-radius:12px; background:#f0efed; }
-.gallery-stage { position:relative; display:block; width:100%; padding:0; border:0; background:transparent; cursor:zoom-in; overflow:hidden; aspect-ratio:1; }
+.gallery-frame { position:relative; overflow:hidden; border-radius:12px; background:#fff; }
+.gallery-stage { position:relative; display:block; width:100%; padding:0; border:0; background:#fff; cursor:zoom-in; overflow:hidden; aspect-ratio:1; }
 .gallery-image { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; padding:8px; }
 .magnified .gallery-stage { cursor:zoom-out; touch-action:none; }
 .magnified .gallery-image { transform:scale(2.65); }
@@ -138,8 +138,8 @@
 .magnified .gallery-lens::before { content:'−'; }
 .gallery-lens::after { content:''; position:absolute; width:8px; height:2px; background:var(--ink); left:24px; top:27px; transform:rotate(45deg); }
 .gallery-thumbs { display:flex; justify-content:center; gap:12px; margin-top:13px; }
-.gallery-thumbs button { width:18%; max-width:95px; aspect-ratio:1; border:2px solid transparent; border-radius:9px; padding:0; overflow:hidden; opacity:.5; }
-.gallery-thumbs button[aria-pressed="true"] { opacity:1; border-color:#23593e; }
+.gallery-thumbs button { width:18%; max-width:95px; aspect-ratio:1; border:0; border-radius:4px; padding:0; overflow:hidden; background:#fff; }
+.gallery-thumbs button[aria-pressed="true"] { box-shadow:0 3px #23593e; }
 .thumb-image { width:100%; height:100%; display:block; object-fit:contain; }
 .kit-information { min-width:0; padding-block:28px 8px; }
 .kit-tag { display:inline-block; background:#eef1eb; padding:3px 12px; border-radius:20px; font-weight:700; font-size:.86rem; }
