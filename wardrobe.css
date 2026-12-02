@@ -43,36 +43,35 @@
 .rack-tabs a[aria-current] { background: var(--closet-dark); color: #fff5e5; border-color: var(--closet-dark); }
 .wardrobe-tools { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 .wardrobe-tools label { flex: 1 1 15rem; }
-.rack-frame {
-  max-width: 1160px; margin-inline: auto; border-radius: 16px; overflow: hidden;
-  color: #f5f0e8; background:
-    radial-gradient(ellipse at 23% -15%, #aea7a033, transparent 37%),
-    conic-gradient(from 150deg at 69% -24%, transparent, #aaa4a044 10deg, transparent 21deg, #a59d9622 32deg, transparent 44deg),
-    radial-gradient(ellipse at 50% 35%, #57555a, #343336 57%, #201f21 90%);
-  box-shadow: inset 0 0 42px #1113;
+.rack-top {
+  display:flex; align-items:center; gap:.75rem; max-width:1160px;
+  margin:0 auto .5rem; color:var(--ink); font-size:.9rem; font-weight:650;
 }
-.rack-top { display:flex; justify-content:space-between; gap:1rem; padding:12px 20px 0; color:#f4eee5; font-size:.9rem; font-weight:650; }
-.rack-scroll { container-type:inline-size; overflow-x:auto; scrollbar-color:#84796d #28262a; overscroll-behavior-x:contain; }
+#rack-count { color:var(--muted); }
+.rack-frame {
+  max-width:1160px; margin-inline:auto; overflow:hidden; border-radius:10px;
+  padding:clamp(62px, 8.6vw, 102px) clamp(5px, 1vw, 13px) 12px;
+  background:#402616 url("./assets/wardrobe-studio/walnut-closet.webp") center / 100% 100% no-repeat;
+}
+.rack-scroll {
+  container-type:inline-size; overflow-x:auto; overscroll-behavior-x:contain;
+  scrollbar-color:#9f7751 #362417; scrollbar-width:thin;
+}
 .rack {
-  --margin: clamp(22px, 5cqw, 70px);
-  --shirt-width: clamp(150px, 26cqw, 310px);
-  --slot: clamp(32px, calc((100cqw - 2 * var(--margin) - var(--shirt-width)) / var(--gaps)), calc(var(--shirt-width) * .78));
-  --rail: 29px;
-  position: relative; isolation: isolate; display:flex; justify-content:center; align-items:flex-start;
+  --margin:clamp(10px, 2cqw, 24px);
+  --shirt-width:clamp(156px, 21cqw, 250px);
+  --slot:clamp(110px, 16cqw, 195px);
+  --rail:clamp(14px, 2.8cqw, 32px);
+  position:relative; isolation:isolate; display:flex; justify-content:center; align-items:flex-start;
   width:max-content; min-width:100%; margin:0; list-style:none;
-  padding:var(--rail) calc(var(--margin) + var(--shirt-width) - var(--slot)) 48px var(--margin);
-  min-height:calc(var(--shirt-width) * 1.33 + 82px);
+  padding:var(--rail) calc(var(--margin) + var(--shirt-width) - var(--slot)) 24px var(--margin);
+  min-height:calc(var(--shirt-width) * 1.34 + var(--rail) + 24px);
 }
 .rack::before {
-  content:""; position:absolute; z-index:-1; top:var(--rail); bottom:18px; left:calc(var(--margin) * .55); right:calc(var(--margin) * .55);
-  background:
-    linear-gradient(#faf9f6, #6d6c70 23%, #373638 45%, #a8a6a7 69%, #302f32 94%) top / 100% 8px no-repeat,
-    linear-gradient(90deg,#333,#c7c4c2 35%,#77767a 62%,#343336) left 4px top / 6px 100% no-repeat,
-    linear-gradient(90deg,#333,#c7c4c2 35%,#77767a 62%,#343336) right 4px top / 6px 100% no-repeat,
-    linear-gradient(#a4a3a5,#5a5960 48%,#333236) bottom / 100% 6px no-repeat;
-  filter:drop-shadow(3px 4px 2px #13121788);
+  content:""; position:absolute; z-index:-1; inset:var(--rail) 0 auto; height:6px;
+  background:linear-gradient(#403e3a, #ccc1ad 21%, #8c8075 49%, #4a423c 76%, #271f1b);
+  box-shadow:0 4px 6px #140c0780; pointer-events:none;
 }
-.rack::after { content:""; position:absolute; z-index:-2; inset:auto 4% 1px; height:27px; background:radial-gradient(ellipse,#09090acf,transparent 71%); }
 .rack-card { padding:0; width:var(--slot); flex:none; position:relative; z-index:var(--stack); }
 .rack-card:focus-within { z-index:100; }
 .rack-card.is-dragging { z-index:101; }
@@ -189,7 +188,6 @@
 .rail-controls {display:flex;gap:4px;margin-left:auto;}
 .rail-controls button {background:#292a28;color:white;border:1px solid #eee7;border-radius:50%;font-size:20px;width:36px;height:36px;}
 .rail-controls button:disabled {opacity:.4;}
-.rack-top {align-items:center;}
 .rack-shirt {padding-top:calc(var(--shirt-width) * .135);}
 .hanger {width:43%;height:calc(var(--shirt-width) * .235);}
 .rack-shirt.has-hanger {padding-top:0;}
