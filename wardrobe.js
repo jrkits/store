@@ -1,7 +1,6 @@
 const capacity = 15;
 const fullMessage = 'Wardrobe full · 15 jerseys. Remove a jersey to add another.';
 const personalKey = 'jr-kits:wardrobe:v1';
-const barcelonaKey = 'jr-kits:barcelona-order:v1';
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -13,7 +12,7 @@ function save(key, data) {
   catch { /* The wardrobe is still available for this visit. */ }
 }
 
-export function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder, openKit, addLines, notify, onBag, wardrobePage, personal }) {
+export function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder, openKit, addLines, notify, onBag, wardrobePage, personal, specialRack }) {
   const byId = new Map(products.map(kit => [kit.id, kit]));
   const stored = read(personalKey, {});
   const named = typeof stored?.name === 'string' ? stored.name.slice(0, 60) : '';
@@ -23,8 +22,9 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
     kits: [...new Map(entries.map(kit => [kit.jerseyId, kit])).values()],
   };
   const available = teamOrder.filter(id => byId.has(id));
-  const savedOrder = read(barcelonaKey, []);
-  const barcelona = [...new Set([...(Array.isArray(savedOrder) ? savedOrder.filter(id => available.includes(id)) : []), ...available])];
+  const orderKey = specialRack ? 'jr-kits:special-order:v1' : 'jr-kits:barcelona-order:v1';
+  const savedOrder = read(orderKey, []);
+  const collectionOrder = [...new Set([...(Array.isArray(savedOrder) ? savedOrder.filter(id => available.includes(id)) : []), ...available])];
   const rack = get('rack');
   const scroller = get('rack-scroll');
   const standing = get('rack-status');
@@ -32,7 +32,7 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
   let drag = null;
   let skipClick = false;
 
-  const order = () => personal ? mine.kits.map(kit => kit.jerseyId) : barcelona;
+  const order = () => personal ? mine.kits.map(kit => kit.jerseyId) : collectionOrder;
   const currentName = () => mine.name.trim() || 'My wardrobe';
 
   function pin(line) {
@@ -58,9 +58,9 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
   }
 
   function move(from, to) {
-    const items = personal ? mine.kits : barcelona;
+    const items = personal ? mine.kits : collectionOrder;
     items.splice(to, 0, items.splice(from, 1)[0]);
-    save(personal ? personalKey : barcelonaKey, personal ? mine : barcelona);
+    save(personal ? personalKey : orderKey, personal ? mine : collectionOrder);
   }
 
   function syncControls() {
@@ -85,7 +85,7 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
   }
 
   function moveBy(id, delta) {
-    const ids = order().slice(0, capacity);
+    const ids = order().slice(0, personal ? capacity : undefined);
     const from = ids.indexOf(id);
     const to = from + delta;
     if (to < 0 || to >= ids.length) return;
@@ -99,10 +99,10 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
   }
 
   function render() {
-    const ids = order().slice(0, capacity);
+    const ids = order().slice(0, personal ? capacity : undefined);
     rack.style.setProperty('--gaps', Math.max(1, ids.length - 1));
     rack.style.setProperty('--count', ids.length);
-    get('rack-name').textContent = personal ? currentName() : 'FC Barcelona';
+    get('rack-name').textContent = personal ? currentName() : specialRack ? 'Special jerseys' : 'FC Barcelona';
     get('rack-count').textContent = personal ? ids.length + ' / 15 jerseys' : ids.length + ' jerseys';
     get('add-wardrobe').disabled = ids.length === 0;
     rack.replaceChildren(...ids.map(id => {
@@ -116,13 +116,14 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
       shirt.setAttribute('aria-label', 'View ' + kit.club + ' ' + kit.subtitle);
       const hanger = element('span', '', 'hanger');
       hanger.setAttribute('aria-hidden', 'true');
-      shirt.append(hanger);
+      if (kit.includesHanger) shirt.classList.add('has-hanger');
+      else shirt.append(hanger);
       const imagePath = kit.rackImage ?? kit.tile ?? kit.image;
       if (imagePath) {
         const image = photo(imagePath, '', 'rack-image');
         if (kit.rackImage) image.classList.add('rack-cutout');
         image.draggable = false;
-        image.loading = 'lazy';
+        image.loading = ids.indexOf(id) < 6 ? 'eager' : 'lazy';
         shirt.append(image);
       } else {
         shirt.append(element('span', 'Photo on request', 'rack-no-photo'));
@@ -131,7 +132,7 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
         if (!event.isPrimary || event.button !== 0) return;
         skipClick = false;
         drag = { card, shirt, id, pointer: event.pointerId, start: event.clientX, x: event.clientX,
-          startLeft: card.offsetLeft, scroll: scroller.scrollLeft, from: [...rack.children].indexOf(card), active: false };
+          neighbours:new Set(), startLeft: card.offsetLeft, scroll: scroller.scrollLeft, from: [...rack.children].indexOf(card), active: false };
       });
       shirt.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -143,6 +144,42 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
     }));
     syncControls();
     standing.textContent = personal && mine.kits.length >= capacity ? fullMessage : ids.length ? 'Select a jersey for details. Drag it along the rail or use the left and right arrow keys to move it.' : 'Your wardrobe is empty. Add jerseys from the shop to get started.';
+  }
+
+  function attachFabric(shirt) {
+    const image = shirt.querySelector('.rack-cutout');
+    if (reducedMotion.matches || !image?.naturalWidth) return null;
+    const width = image.clientWidth, height = image.clientHeight;
+    if (!width || !height) return null;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'fabric-motion';
+    canvas.setAttribute('aria-hidden','true');
+    const pixels = Math.min(1.7,window.devicePixelRatio || 1);
+    canvas.width = Math.round((width+48)*pixels);
+    canvas.height = Math.round(height*pixels);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    canvas.style.cssText = 'width:'+(width+48)+'px;height:'+height+'px;left:'+(image.offsetLeft-24)+'px;top:'+image.offsetTop+'px';
+    const scale = Math.min(width/image.naturalWidth,height/image.naturalHeight);
+    const w = image.naturalWidth*scale, h = image.naturalHeight*scale;
+    ctx.scale(pixels,pixels);
+    shirt.append(canvas);
+    image.style.visibility = 'hidden';
+    return {
+      paint(bend,twist) {
+        ctx.clearRect(0,0,width+48,height);
+        // Keep the collar on its hanger while the lower fabric follows the drag.
+        const bands = 32;
+        for (let i=0;i<bands;i++) {
+          const t=i/bands;
+          const shift=bend*t*t + twist*Math.sin(t*Math.PI)*t;
+          const bandWidth=w*(1-Math.min(.055,Math.abs(twist)*.0018)*t);
+          ctx.drawImage(image,0,image.naturalHeight*t,image.naturalWidth,image.naturalHeight/bands,
+            24+(width-bandWidth)/2+shift,h*t,bandWidth,h/bands+.6);
+        }
+      },
+      remove() {canvas.remove();image.style.removeProperty('visibility');}
+    };
   }
 
   function animateDrag() {
@@ -161,22 +198,40 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
     if (next && center > next.offsetLeft + next.offsetWidth * 0.2) insertAt(card, from + 1);
     if (previous && center < previous.offsetLeft + previous.offsetWidth * 0.8) insertAt(card, from - 1);
     const dx = travel + startLeft - card.offsetLeft;
-    const speed = x - (drag.lastX ?? x);
+    const now = performance.now();
+    const step = Math.max(.25, Math.min(2,(now-(drag.lastTime ?? now-16.7))/16.7));
+    drag.lastTime = now;
+    const speed = (x-(drag.lastX ?? x))/step;
     drag.lastX = x;
-    drag.velocity = (drag.velocity ?? 0) * 0.80 - speed * 0.17 - (drag.angle ?? 0) * 0.075;
-    drag.angle = Math.max(-15, Math.min(15, (drag.angle ?? 0) + drag.velocity));
+    drag.velocity = (drag.velocity ?? 0)*Math.pow(.82,step)-speed*.14-(drag.angle ?? 0)*.065*step;
+    drag.angle = Math.max(-15,Math.min(15,(drag.angle ?? 0)+drag.velocity*step));
     const angle = reducedMotion.matches ? 0 : drag.angle;
-    shirt.style.setProperty('--drag-x', dx + 'px');
-    shirt.style.setProperty('--drag-angle', angle + 'deg');
+    shirt.style.setProperty('--drag-x',dx+'px');
+    shirt.style.setProperty('--drag-angle',angle+'deg');
+    if (!reducedMotion.matches) {
+      drag.hem = (drag.hem || 0)*.8 + angle*.2;
+      drag.fabric?.paint(Math.max(-19,Math.min(19,(drag.hem-angle)*1.7)),angle);
+      for (const node of drag.neighbours) node.style.removeProperty('--nudge');
+      drag.neighbours.clear();
+      for (const other of [previous,next]) {
+        if (!other) continue;
+        const offset=other.offsetLeft-card.offsetLeft-dx;
+        const pressure=Math.max(0,1-Math.abs(offset)/card.offsetWidth);
+        other.style.setProperty('--nudge',Math.sign(offset)*pressure*6+'deg');
+        drag.neighbours.add(other);
+      }
+    }
     drag.frame = requestAnimationFrame(animateDrag);
   }
 
   function endDrag(event, cancelled = false) {
     if (!drag || drag.pointer !== event.pointerId) return;
-    const { frame, card, shirt, id, from, active } = drag;
+    const { frame, card, shirt, id, from, active, neighbours, fabric } = drag;
     drag = null;
     if (!active) return;
     cancelAnimationFrame(frame);
+    fabric?.remove();
+    for (const node of neighbours) node.style.removeProperty('--nudge');
     if (cancelled) insertAt(card, from);
     const to = [...rack.children].indexOf(card);
     if (!cancelled && from !== to) {
@@ -204,6 +259,8 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
       drag.active = true;
       scroller.setPointerCapture(event.pointerId);
       drag.card.classList.add('is-dragging');
+      drag.fabric = attachFabric(drag.shirt);
+      drag.fabric?.paint(0,0);
       drag.frame = requestAnimationFrame(animateDrag);
     }
   });
@@ -216,8 +273,21 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
 
   if (!wardrobePage) return { pin, remove, fullMessage };
 
+  if (specialRack) {
+    get('wardrobe-title').textContent='The Special Jersey Wardrobe';
+    get('wardrobe-description').textContent='Slide the hangers to explore special editions and vintage shirts. Select a shirt for photos and sizes.';
+  }
+  const updateRailControls=() => {
+    get('rail-prev').disabled=scroller.scrollLeft<=1;
+    get('rail-next').disabled=scroller.scrollLeft+scroller.clientWidth>=scroller.scrollWidth-1;
+  };
+  for (const [key,direction] of [['rail-prev',-1],['rail-next',1]]) {
+    get(key).onclick=() => scroller.scrollBy({left:direction*scroller.clientWidth*.7,behavior:reducedMotion.matches?'instant':'smooth'});
+  }
+  scroller.addEventListener('scroll',updateRailControls,{passive:true});
+  new ResizeObserver(updateRailControls).observe(rack);
   get('wardrobe-link').setAttribute('aria-current', 'page');
-  get(personal ? 'personal-tab' : 'barcelona-tab').setAttribute('aria-current', 'page');
+  get(personal ? 'personal-tab' : specialRack ? 'special-tab' : 'barcelona-tab').setAttribute('aria-current', 'page');
   if (personal) {
     get('wardrobe-title').textContent = currentName();
     get('wardrobe-description').textContent = 'Choose jerseys and sizes, arrange your rail, then add the whole wardrobe to your bag.';

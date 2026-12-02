@@ -165,3 +165,55 @@
 }
 
 .gallery-thumbs { flex-wrap: wrap; }
+
+/* Collection carousel */
+.hero {--lead:#142921; background:var(--lead);border:1px solid #1e372b;}
+#hero-panel {grid-template-columns:46% 54%;grid-template-rows:minmax(0,1fr);height:clamp(315px,35vw,468px);min-height:0;background:var(--lead);isolation:isolate;}
+#hero-panel::before {content:none;}
+#hero-panel[data-theme="mixed"],#hero-panel[data-theme="barca"] {--lead:#242039;}
+#hero-panel[data-theme="simba"],#hero-panel[data-theme="club"] {--lead:#3d2026;}
+#hero-panel[data-theme="long"],#hero-panel[data-theme="international"] {--lead:#172c40;}
+#hero-panel[data-theme="vintage"],#hero-panel[data-theme="special"] {--lead:#342b24;}
+#hero-panel .hero-copy {position:relative;grid-column:1;grid-row:1;align-self:center;padding:clamp(22px,4.5vw,70px);z-index:1;}
+#hero-panel .hero-copy h1 {max-width:12ch;margin:.42em 0 .3em;line-height:.99;}
+#hero-panel > #hero-image {grid-column:2;grid-row:1;object-position:center;object-fit:cover;max-height:none;min-height:0;width:100%;height:100%;padding:0;background:var(--lead);border-radius:0;touch-action:pan-y;}
+.hero-actions {display:flex;gap:10px;flex-wrap:wrap;}
+.hero-secondary {background:transparent;border:1px solid #c8d7c7;color:white;}
+.hero-actions [hidden] {display:none;}
+.hero-controls {display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:6px 12px;background:#10241c;color:#f5f6f0;}
+#slide-select {color:inherit;background:#1e3529;border:1px solid #617568;border-radius:6px;padding:.5rem;max-width:62%;margin-right:auto;min-width:0;font:inherit;cursor:pointer;}
+#slide-count {font:600 .8rem system-ui;white-space:nowrap;}
+.hero-controls .hero-arrow {display:grid;place-items:center;position:static;transform:none;width:40px;height:40px;margin:0;color:white;border:1px solid #ffffff45;border-radius:50%;background:transparent;}
+#pause::before {content:"";display:block;box-sizing:border-box;width:10px;height:13px;border-inline:3px solid currentColor;}
+#pause[data-paused="true"]::before {width:0;height:0;border:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor;}
+.rail-controls {display:flex;gap:4px;margin-left:auto;}
+.rail-controls button {background:#292a28;color:white;border:1px solid #eee7;border-radius:50%;font-size:20px;width:36px;height:36px;}
+.rail-controls button:disabled {opacity:.4;}
+.rack-top {align-items:center;}
+.rack-shirt {padding-top:calc(var(--shirt-width) * .135);}
+.hanger {width:43%;height:calc(var(--shirt-width) * .235);}
+.rack-shirt.has-hanger {padding-top:0;}
+.rack-card:not(.is-dragging) .rack-shirt {transform:perspective(950px) rotateZ(calc(var(--rest,0deg) + var(--nudge,0deg))) rotateY(-10deg);}
+.fabric-motion {position:absolute;pointer-events:none;z-index:2;}
+.rack-tabs {flex-wrap:wrap;}
+@media(max-width:720px) {
+ .header-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding-block:5px;}
+ .header-row nav {grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:4px;}
+ .header-actions {grid-column:2;grid-row:1;}
+ #hero-panel {display:flex;flex-direction:column;min-height:0;height:auto;}
+ #hero-panel > #hero-image {order:-1;display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover;}
+ #hero-panel .hero-copy {align-self:stretch;padding:18px 19px 20px;}
+ #hero-panel .hero-copy h1 {font-size:clamp(1.85rem,7vw,2.65rem);max-width:100%;margin:.26em 0;}
+ #hero-panel .hero-copy p {max-width:100%;margin:0 0 12px;}
+ .hero-actions a {min-height:42px;}
+ .hero-controls {padding:6px 8px;gap:5px;}
+ #slide-select {width:auto;flex:1;}
+ .rack-tabs a {padding:.55rem .72rem;}
+}
+@media(max-width:375px){
+ .header nav a,.header nav button {font-size:.82rem;}
+ .header-actions {gap:2px;} .header-actions .icon {width:34px;} #open-bag {padding:.4rem .55rem;gap:.3rem;}
+ .brand {gap:.4rem;} .brand strong {font-size:1.32rem;} .brand small {letter-spacing:.12em;}
+ .hero-controls .hero-arrow {width:34px;height:38px;} #slide-count {display:none;}
+}
+@media(prefers-reduced-motion:reduce){.rack-shirt,.rack-image{transition:none;}}

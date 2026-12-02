@@ -15,7 +15,7 @@
   <header class="header">
     <div class="wrap header-row">
       <a class="brand" href="./index.html" aria-label="JR Kits home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>JR KITS</strong><small>KIT PARADISE</small></span></a>
-      <nav aria-label="Main navigation"><a href="./index.html#catalogue" id="shop">Shop kits</a><a href="./index.html#catalogue" id="dar">Dar clubs</a><a href="./index.html?view=wardrobe" id="wardrobe-link">Wardrobe</a><button type="button" data-price>Price guide</button></nav>
+      <nav aria-label="Main navigation"><a href="./index.html#catalogue" id="shop">Shop kits</a><a href="./index.html?collection=dar#catalogue" id="dar">Dar clubs</a><a href="./index.html?view=wardrobe" id="wardrobe-link">Wardrobe</a><button type="button" data-price>Price guide</button></nav>
       <div class="header-actions">
         <button class="icon search-button" id="focus-search" aria-label="Search the catalogue"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
         <button class="button dark" id="open-bag"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 3-4h11l3 4v14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM4 6h16M8 10a4 4 0 0 0 8 0"/></svg> Bag <span id="bag-count">0</span></button>
@@ -24,19 +24,22 @@
   </header>
   <main class="wrap" id="shop-view">
     <section class="hero" aria-label="Featured collections">
-      <div id="hero-panel" class="hero-panel" data-theme="barca">
+      <div id="hero-panel" class="hero-panel" data-theme="dar">
         <div class="hero-copy">
-          <span id="hero-tag" class="eyebrow">Latest drops</span>
-          <h1 id="hero-title">The Barça Drop</h1>
-          <p id="hero-text">Explore the latest Barcelona jerseys and standout editions, with front and back photos.</p>
-          <a class="button gold" id="hero-shop" href="#latest">Shop Barcelona</a>
+          <span id="hero-tag" class="eyebrow">Dar es Salaam</span>
+          <h1 id="hero-title">The Dar derby</h1>
+          <p id="hero-text">Simba and Yanga. League and CAF shirts, TZS 45,000 each.</p>
+          <div class="hero-actions"><a class="button gold" id="hero-shop" href="./index.html?collection=dar&amp;team=Young+Africans+SC#catalogue">Shop Yanga</a><a class="button hero-secondary" id="hero-second" href="./index.html?collection=dar&amp;team=Simba+SC#catalogue">Shop Simba</a></div>
         </div>
-        <img id="hero-image" src="./assets/barcelona/barcelona-home-2026-27-front.webp" alt="Barcelona Home Jersey" fetchpriority="high">
+        <img id="hero-image" sizes="(max-width:720px) 96vw, (max-width:1300px) 54vw, 700px" srcset="./assets/collection-art/dar-mobile.webp 680w, ./assets/collection-art/dar.webp 1440w" src="./assets/collection-art/dar.webp" alt="Simba and Yanga jerseys" fetchpriority="high">
       </div>
-      <button id="previous" class="hero-arrow prev" aria-label="Previous slide">‹</button>
-      <button id="next" class="hero-arrow next" aria-label="Next slide">›</button>
-      <div id="hero-dots" class="hero-dots" aria-label="Choose a slide"></div>
-      <button id="pause" class="hero-arrow pause" aria-label="Pause slideshow">Ⅱ</button>
+      <div class="hero-controls">
+        <select id="slide-select" aria-label="Choose a featured collection"></select>
+        <span id="slide-count" aria-hidden="true"></span>
+        <button id="previous" class="hero-arrow" aria-label="Previous slide">‹</button>
+        <button id="next" class="hero-arrow" aria-label="Next slide">›</button>
+        <button id="pause" class="hero-arrow" aria-label="Pause slideshow"></button>
+      </div>
     </section>
     <div class="store-info">
       <span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Dar es Salaam delivery</span>
@@ -80,6 +83,7 @@
     </div>
     <nav class="rack-tabs" aria-label="Wardrobes">
       <a href="./index.html?view=wardrobe" id="barcelona-tab">Barcelona</a>
+      <a href="./index.html?view=wardrobe&amp;rack=special" id="special-tab">Special jerseys</a>
       <a href="./index.html?view=wardrobe&amp;rack=mine" id="personal-tab">My wardrobe</a>
     </nav>
     <div id="wardrobe-tools" class="wardrobe-tools" hidden>
@@ -88,7 +92,7 @@
       <button type="button" class="button gold" id="add-wardrobe">Add wardrobe to bag</button>
     </div>
     <div class="rack-frame">
-      <div class="rack-top"><span id="rack-name">FC Barcelona</span><span id="rack-count"></span></div>
+      <div class="rack-top"><span id="rack-name">FC Barcelona</span><span id="rack-count"></span><div class="rail-controls"><button id="rail-prev" aria-label="Scroll rail left">‹</button><button id="rail-next" aria-label="Scroll rail right">›</button></div></div>
       <div class="rack-scroll" id="rack-scroll" tabindex="0" aria-label="Scrollable jersey rail">
         <ol id="rack" class="rack" aria-label="Jersey order"></ol>
       </div>

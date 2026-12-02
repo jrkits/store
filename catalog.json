@@ -1,24 +1,253 @@
 {
   "hero": [
     {
-      "img": "/assets/barcelona/barcelona-home-2026-27-front.webp",
-      "tag": "Latest drops",
-      "title": "The Barça Drop",
-      "text": "Explore the latest Barcelona jerseys and standout editions, with front and back photos.",
-      "cta": "Shop Barcelona",
-      "href": "#latest",
-      "theme": "barca"
+      "img": "/assets/collection-art/dar.webp",
+      "title": "The Dar derby",
+      "tag": "Dar es Salaam",
+      "text": "Simba and Yanga. League and CAF shirts, TZS 45,000 each.",
+      "cta": "Shop Yanga",
+      "theme": "dar",
+      "alt": "Simba and Yanga home shirts",
+      "category": "Dar clubs",
+      "team": "Young Africans SC",
+      "secondary": {
+        "cta": "Shop Simba",
+        "category": "Dar clubs",
+        "team": "Simba SC"
+      },
+      "mobileImg": "/assets/collection-art/dar-mobile.webp"
     },
     {
-      "img": "/assets/real-madrid/rm-home-2026-27-white-green-front.jpg",
-      "tag": "Real Madrid",
-      "title": "Real Madrid kits",
-      "text": "Explore the collection in front and back views.",
-      "cta": "Shop Real Madrid",
-      "theme": "",
+      "img": "/assets/collection-art/mixed.webp",
+      "title": "Barça × Argentina × Spain",
+      "tag": "Fan-made special",
+      "text": "Three crests on one violet shirt. TZS 25,000.",
+      "cta": "View the jersey",
+      "theme": "mixed",
+      "alt": "Barcelona × Argentina × Spain Nike fan edition",
+      "kit": "barcelona-argentina-spain-nike-fan-edition",
+      "mobileImg": "/assets/collection-art/mixed-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/training.webp",
+      "title": "Training kits",
+      "tag": "Training ground",
+      "text": "Lightweight tops and matching shorts. TZS 35,000 per set.",
+      "cta": "Shop training kits",
+      "theme": "training",
+      "alt": "Real Madrid training set",
+      "category": "Training Kits",
+      "mobileImg": "/assets/collection-art/training-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/kids.webp",
+      "title": "Kids’ full kits",
+      "tag": "Junior collection",
+      "text": "Child-size shirts with matching shorts. TZS 25,000 per kit.",
+      "cta": "Shop kids’ kits",
+      "theme": "kids",
+      "alt": "Manchester United kids’ third kit",
+      "category": "Kids Kits",
+      "mobileImg": "/assets/collection-art/kids-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/long.webp",
+      "title": "Long sleeves",
+      "tag": "Match shirts",
+      "text": "Long-sleeved shirts in club and national colours. TZS 32,000 each.",
+      "cta": "Shop long sleeves",
+      "theme": "long",
+      "alt": "Arsenal home long-sleeve shirt",
+      "category": "Long Sleeves",
+      "mobileImg": "/assets/collection-art/long-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/track.webp",
+      "title": "Track tops",
+      "tag": "Warm-up wear",
+      "text": "Quarter-zips for training and travel. TZS 40,000 each.",
+      "cta": "Shop track tops",
+      "theme": "track",
+      "alt": "Arsenal quarter-zip track top",
+      "category": "Track Tops",
+      "mobileImg": "/assets/collection-art/track-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/special.webp",
+      "title": "Special jerseys",
+      "tag": "The wardrobe",
+      "text": "Explore special editions and vintage shirts on the rail.",
+      "cta": "Open wardrobe",
+      "theme": "special",
+      "alt": "Manchester United Spider-Man Crimson Sharp Special",
+      "href": "./index.html?view=wardrobe&rack=special",
+      "secondary": {
+        "cta": "Shop specials",
+        "category": "Special / Retro"
+      },
+      "mobileImg": "/assets/collection-art/special-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/barca.webp",
+      "title": "The Barça drop",
+      "tag": "FC Barcelona",
+      "text": "Home, away and special editions from Barcelona.",
+      "cta": "Shop Barcelona",
+      "theme": "barca",
+      "alt": "Barcelona home shirt",
+      "category": "All",
+      "team": "Barcelona",
+      "secondary": {
+        "cta": "Open wardrobe",
+        "href": "./index.html?view=wardrobe"
+      },
+      "mobileImg": "/assets/collection-art/barca-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/madrid.webp",
+      "title": "Real Madrid",
+      "tag": "Club collection",
+      "text": "White home shirts, away colours and retro Madrid designs.",
+      "cta": "Shop Madrid",
+      "theme": "madrid",
+      "alt": "Real Madrid home shirt",
       "category": "All",
       "team": "Real Madrid",
-      "fit": "contain"
+      "mobileImg": "/assets/collection-art/madrid-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/club.webp",
+      "title": "Club match shirts",
+      "tag": "Club kits",
+      "text": "Browse home, away and third shirts by club.",
+      "cta": "Shop club kits",
+      "theme": "club",
+      "alt": "AC Milan and AS Monaco shirts",
+      "category": "Club Kits",
+      "mobileImg": "/assets/collection-art/club-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/international.webp",
+      "title": "National team shirts",
+      "tag": "International kits",
+      "text": "Explore national colours from Africa, Europe and the Americas.",
+      "cta": "Shop national teams",
+      "theme": "international",
+      "alt": "France blue and gold shirt",
+      "category": "International Kits",
+      "mobileImg": "/assets/collection-art/international-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/vintage.webp",
+      "title": "Vintage shirts",
+      "tag": "Retro collection",
+      "text": "Classic collars, throwback sponsors and vintage colours.",
+      "cta": "Shop vintage",
+      "theme": "vintage",
+      "alt": "Real Madrid 1990s retro white and purple shirt",
+      "category": "Vintage",
+      "mobileImg": "/assets/collection-art/vintage-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/simba.webp",
+      "title": "Simba SC",
+      "tag": "Dar clubs",
+      "text": "Home, away, third and CAF shirts. TZS 45,000 each.",
+      "cta": "Shop Simba",
+      "theme": "simba",
+      "alt": "Simba home shirt",
+      "category": "Dar clubs",
+      "team": "Simba SC",
+      "mobileImg": "/assets/collection-art/simba-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/yanga.webp",
+      "title": "Young Africans SC",
+      "tag": "Dar clubs",
+      "text": "Home, away, third and CAF shirts. TZS 45,000 each.",
+      "cta": "Shop Yanga",
+      "theme": "yanga",
+      "alt": "Yanga home shirt",
+      "category": "Dar clubs",
+      "team": "Young Africans SC",
+      "mobileImg": "/assets/collection-art/yanga-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/short.webp",
+      "title": "Short sleeves",
+      "tag": "Match shirts",
+      "text": "Browse short-sleeved shirts by team and edition.",
+      "cta": "Shop short sleeves",
+      "theme": "short",
+      "alt": "Juventus pink away shirt",
+      "category": "Short Sleeves",
+      "mobileImg": "/assets/collection-art/short-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/new.webp",
+      "title": "New photos",
+      "tag": "The catalogue",
+      "text": "See the latest jersey photos in detail.",
+      "cta": "Browse new photos",
+      "theme": "new",
+      "alt": "RB Leipzig home shirt",
+      "category": "New photos",
+      "mobileImg": "/assets/collection-art/new-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/home.webp",
+      "title": "Home shirts",
+      "tag": "Match shirts",
+      "text": "Explore the home colours of clubs and national teams.",
+      "cta": "Shop home shirts",
+      "theme": "home",
+      "alt": "AS Monaco home shirt",
+      "type": "Home",
+      "mobileImg": "/assets/collection-art/home-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/away.webp",
+      "title": "Away shirts",
+      "tag": "Match shirts",
+      "text": "Explore away shirts across the collection.",
+      "cta": "Shop away shirts",
+      "theme": "away",
+      "alt": "Lille away shirt",
+      "type": "Away",
+      "mobileImg": "/assets/collection-art/away-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/third.webp",
+      "title": "Third shirts",
+      "tag": "Match shirts",
+      "text": "Discover alternate colours from your favourite teams.",
+      "cta": "Shop third shirts",
+      "theme": "third",
+      "alt": "Manchester City third shirt",
+      "type": "Third",
+      "mobileImg": "/assets/collection-art/third-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/sleeveless.webp",
+      "title": "Sleeveless sets",
+      "tag": "Training ground",
+      "text": "Training vests with matching shorts. TZS 35,000 per set.",
+      "cta": "Shop sleeveless sets",
+      "theme": "sleeveless",
+      "alt": "France mint sleeveless training set",
+      "type": "Sleeveless",
+      "mobileImg": "/assets/collection-art/sleeveless-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/all.webp",
+      "title": "All kits",
+      "tag": "JR Kits catalogue",
+      "text": "Explore the full collection by team or kit type.",
+      "cta": "Shop all kits",
+      "theme": "all",
+      "alt": "Milan, Chelsea and Barcelona jerseys",
+      "category": "All",
+      "mobileImg": "/assets/collection-art/all-mobile.webp"
     }
   ],
   "products": [
@@ -34,7 +263,7 @@
       "image": "/assets/real-madrid/rm-retro-white-purple-front.jpg",
       "backImage": "/assets/real-madrid/rm-retro-white-purple-back.jpg",
       "tile": "/assets/real-madrid/rm-retro-white-purple-tile.webp",
-      "rackImage": "/assets/real-madrid/rm-retro-white-purple-rack.webp",
+      "rackImage": "/assets/wardrobe-studio/rm-retro-white-purple.webp",
       "price": 30000,
       "stock": "check",
       "sizes": {
@@ -126,7 +355,7 @@
       "image": "/assets/real-madrid/rm-hot-pink-geometric-front.jpg",
       "backImage": "/assets/real-madrid/rm-hot-pink-geometric-back.jpg",
       "tile": "/assets/real-madrid/rm-hot-pink-geometric-tile.webp",
-      "rackImage": "/assets/real-madrid/rm-hot-pink-geometric-rack.webp",
+      "rackImage": "/assets/wardrobe-studio/rm-hot-pink-geometric.webp",
       "price": 25000,
       "stock": "check",
       "sizes": {
@@ -158,7 +387,7 @@
       "side": "Special",
       "backImage": "/assets/real-madrid/rm-away-back.jpg",
       "tile": "/assets/real-madrid/rm-away-tile.webp",
-      "rackImage": "/assets/real-madrid/rm-away-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/rm-away.webp"
     },
     {
       "id": "rm-white-monogram",
@@ -172,7 +401,7 @@
       "image": "/assets/real-madrid/rm-white-monogram-front.jpg",
       "backImage": "/assets/real-madrid/rm-white-monogram-back.jpg",
       "tile": "/assets/real-madrid/rm-white-monogram-tile.webp",
-      "rackImage": "/assets/real-madrid/rm-white-monogram-rack.webp",
+      "rackImage": "/assets/wardrobe-studio/rm-white-monogram.webp",
       "price": 25000,
       "stock": "check",
       "sizes": {
@@ -195,7 +424,7 @@
       "image": "/assets/real-madrid/rm-retro-royal-blue-front.jpg",
       "backImage": "/assets/real-madrid/rm-retro-royal-blue-back.jpg",
       "tile": "/assets/real-madrid/rm-retro-royal-blue-tile.webp",
-      "rackImage": "/assets/real-madrid/rm-retro-royal-blue-rack.webp",
+      "rackImage": "/assets/wardrobe-studio/rm-retro-royal-blue.webp",
       "price": 30000,
       "stock": "check",
       "sizes": {
@@ -228,7 +457,7 @@
       "wardrobe": "Barcelona",
       "backImage": "/assets/barcelona/barcelona-away-2026-27-back.webp",
       "feature": "Hot pick",
-      "rackImage": "/assets/barcelona/barcelona-away-2026-27-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-away-2026-27.webp"
     },
     {
       "id": "barcelona-home-2026-27",
@@ -252,7 +481,7 @@
       "wardrobe": "Barcelona",
       "backImage": "/assets/barcelona/barcelona-home-2026-27-back.webp",
       "feature": "Latest drop",
-      "rackImage": "/assets/barcelona/barcelona-home-2026-27-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-home-2026-27.webp"
     },
     {
       "id": "arsenal-home-2026-27",
@@ -414,7 +643,7 @@
       "image": "/assets/barcelona/barcelona-green-frost-front.webp",
       "backImage": "/assets/barcelona/barcelona-green-frost-back.webp",
       "feature": "Latest drop",
-      "rackImage": "/assets/barcelona/barcelona-green-frost-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-green-frost.webp"
     },
     {
       "id": "barcelona-sant-jordi",
@@ -438,7 +667,7 @@
       "image": "/assets/barcelona/barcelona-sant-jordi-front.webp",
       "backImage": "/assets/barcelona/barcelona-sant-jordi-back.webp",
       "feature": "Latest drop",
-      "rackImage": "/assets/barcelona/barcelona-sant-jordi-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-sant-jordi.webp"
     },
     {
       "id": "barcelona-kobe-mamba-gk",
@@ -461,12 +690,12 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-kobe-mamba-gk-front.webp",
       "backImage": "/assets/barcelona/barcelona-kobe-mamba-gk-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-kobe-mamba-gk-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-kobe-mamba-gk.webp"
     },
     {
       "id": "barcelona-kobe-lightning",
       "club": "Barcelona",
-      "price": 25000,
+      "price": 35000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -484,7 +713,7 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-kobe-lightning-front.webp",
       "backImage": "/assets/barcelona/barcelona-kobe-lightning-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-kobe-lightning-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-kobe-lightning.webp"
     },
     {
       "id": "barcelona-home-golf-wang",
@@ -507,7 +736,7 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-home-golf-wang-front.webp",
       "backImage": "/assets/barcelona/barcelona-home-golf-wang-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-home-golf-wang-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-home-golf-wang.webp"
     },
     {
       "id": "barcelona-teal-golf-wang",
@@ -530,7 +759,7 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-teal-golf-wang-front.webp",
       "backImage": "/assets/barcelona/barcelona-teal-golf-wang-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-teal-golf-wang-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-teal-golf-wang.webp"
     },
     {
       "id": "barcelona-cactus-jack",
@@ -554,7 +783,7 @@
       "image": "/assets/barcelona/barcelona-cactus-jack-front.webp",
       "backImage": "/assets/barcelona/barcelona-cactus-jack-back.webp",
       "feature": "Hot pick",
-      "rackImage": "/assets/barcelona/barcelona-cactus-jack-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-cactus-jack.webp"
     },
     {
       "id": "barcelona-olivia-rodrigo",
@@ -577,7 +806,7 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-olivia-rodrigo-front.webp",
       "backImage": "/assets/barcelona/barcelona-olivia-rodrigo-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-olivia-rodrigo-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-olivia-rodrigo.webp"
     },
     {
       "id": "barcelona-blackout-futura",
@@ -601,7 +830,7 @@
       "image": "/assets/barcelona/barcelona-blackout-futura-front.webp",
       "backImage": "/assets/barcelona/barcelona-blackout-futura-back.webp",
       "feature": "Hot pick",
-      "rackImage": "/assets/barcelona/barcelona-blackout-futura-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-blackout-futura.webp"
     },
     {
       "id": "barcelona-kobe-burgundy",
@@ -624,7 +853,7 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-kobe-burgundy-front.webp",
       "backImage": "/assets/barcelona/barcelona-kobe-burgundy-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-kobe-burgundy-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-kobe-burgundy.webp"
     },
     {
       "id": "barcelona-offwhite-retro",
@@ -647,7 +876,7 @@
       "wardrobe": "Barcelona",
       "image": "/assets/barcelona/barcelona-offwhite-retro-front.webp",
       "backImage": "/assets/barcelona/barcelona-offwhite-retro-back.webp",
-      "rackImage": "/assets/barcelona/barcelona-offwhite-retro-rack.webp"
+      "rackImage": "/assets/wardrobe-studio/barcelona-offwhite-retro.webp"
     },
     {
       "id": "jr-argentina-2026-messi-farewell",
@@ -670,7 +899,8 @@
       "image": "/assets/jr-collection/argentina-2026-messi-farewell-front.webp",
       "tile": "/assets/jr-collection/argentina-2026-messi-farewell-front.webp",
       "backImage": "/assets/jr-collection/argentina-2026-messi-farewell-back.webp",
-      "backLabel": "Back reconstruction"
+      "backLabel": "Back reconstruction",
+      "rackImage": "/assets/wardrobe-studio/jr-argentina-2026-messi-farewell.webp"
     },
     {
       "id": "jr-argentina-2026-away-world-champions-badge",
@@ -946,7 +1176,8 @@
       "image": "/assets/jr-collection/aston-villa-white-claret-gold-retro-front.webp",
       "tile": "/assets/jr-collection/aston-villa-white-claret-gold-retro-front.webp",
       "backImage": "/assets/jr-collection/aston-villa-white-claret-gold-retro-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-aston-villa-white-claret-gold-retro.webp"
     },
     {
       "id": "jr-atlante-2026-27-home-110th-sponsorless",
@@ -1107,7 +1338,8 @@
       "image": "/assets/jr-collection/arsenal-white-gold-landmarks-polo-front.webp",
       "tile": "/assets/jr-collection/arsenal-white-gold-landmarks-polo-front.webp",
       "backImage": "/assets/jr-collection/arsenal-white-gold-landmarks-polo-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-white-gold-landmarks-polo.webp"
     },
     {
       "id": "jr-arsenal-2026-27-third",
@@ -1177,7 +1409,8 @@
       "image": "/assets/jr-collection/al-nassr-navy-gold-kafd-front.webp",
       "tile": "/assets/jr-collection/al-nassr-navy-gold-kafd-front.webp",
       "backImage": "/assets/jr-collection/al-nassr-navy-gold-kafd-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-al-nassr-navy-gold-kafd.webp"
     },
     {
       "id": "jr-argentina-navy-retro-afa",
@@ -1200,7 +1433,8 @@
       "image": "/assets/stock-studio/argentina-navy-light-blue-trefoil-retro-front.webp",
       "tile": "/assets/stock-studio/argentina-navy-light-blue-trefoil-retro-tile.webp",
       "newPhotos": true,
-      "versionNote": "Version to confirm"
+      "versionNote": "Version to confirm",
+      "rackImage": "/assets/wardrobe-studio/jr-argentina-navy-retro-afa.webp"
     },
     {
       "id": "jr-arsenal-yellow-navy-pinstripe-polo",
@@ -1223,7 +1457,8 @@
       "image": "/assets/jr-collection/arsenal-yellow-navy-pinstripe-polo-front.webp",
       "tile": "/assets/jr-collection/arsenal-yellow-navy-pinstripe-polo-front.webp",
       "backImage": "/assets/jr-collection/arsenal-yellow-navy-pinstripe-polo-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-yellow-navy-pinstripe-polo.webp"
     },
     {
       "id": "jr-arsenal-teal-navy-gold-polo",
@@ -1246,7 +1481,8 @@
       "image": "/assets/jr-collection/arsenal-teal-navy-gold-polo-front.webp",
       "tile": "/assets/jr-collection/arsenal-teal-navy-gold-polo-front.webp",
       "backImage": "/assets/jr-collection/arsenal-teal-navy-gold-polo-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-teal-navy-gold-polo.webp"
     },
     {
       "id": "jr-argentina-2026-messi-farewell-goalkeeper",
@@ -1292,7 +1528,8 @@
       "image": "/assets/jr-collection/arsenal-navy-white-red-retro-front.webp",
       "tile": "/assets/jr-collection/arsenal-navy-white-red-retro-front.webp",
       "backImage": "/assets/jr-collection/arsenal-navy-white-red-retro-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-navy-white-red-retro.webp"
     },
     {
       "id": "jr-cd-olimpia-2026-27-home",
@@ -1338,7 +1575,8 @@
       "image": "/assets/jr-collection/argentina-navy-sky-blue-messi-graphic-front.webp",
       "tile": "/assets/jr-collection/argentina-navy-sky-blue-messi-graphic-front.webp",
       "backImage": "/assets/jr-collection/argentina-navy-sky-blue-messi-graphic-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-argentina-navy-sky-blue-messi-graphic.webp"
     },
     {
       "id": "jr-como-1907-black-colour-crest",
@@ -1361,7 +1599,8 @@
       "image": "/assets/jr-collection/como-1907-black-colour-crest-front.webp",
       "tile": "/assets/jr-collection/como-1907-black-colour-crest-front.webp",
       "backImage": "/assets/jr-collection/como-1907-black-colour-crest-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-como-1907-black-colour-crest.webp"
     },
     {
       "id": "jr-como-1907-2026-27-third",
@@ -1407,7 +1646,8 @@
       "image": "/assets/jr-collection/arsenal-white-green-emirates-polo-front.webp",
       "tile": "/assets/jr-collection/arsenal-white-green-emirates-polo-front.webp",
       "backImage": "/assets/jr-collection/arsenal-white-green-emirates-polo-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-white-green-emirates-polo.webp"
     },
     {
       "id": "jr-arsenal-black-gold-architectural-polo",
@@ -1430,7 +1670,8 @@
       "image": "/assets/jr-collection/arsenal-black-gold-architectural-polo-front.webp",
       "tile": "/assets/jr-collection/arsenal-black-gold-architectural-polo-front.webp",
       "backImage": "/assets/jr-collection/arsenal-black-gold-architectural-polo-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-black-gold-architectural-polo.webp"
     },
     {
       "id": "jr-argentina-2026-messi-farewell-pre-match",
@@ -1453,7 +1694,8 @@
       "image": "/assets/jr-collection/argentina-2026-messi-farewell-pre-match-front.webp",
       "tile": "/assets/jr-collection/argentina-2026-messi-farewell-pre-match-front.webp",
       "backImage": "/assets/jr-collection/argentina-2026-messi-farewell-pre-match-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-argentina-2026-messi-farewell-pre-match.webp"
     },
     {
       "id": "jr-corinthians-116th-anniversary-beige-polo",
@@ -1476,7 +1718,8 @@
       "image": "/assets/jr-collection/corinthians-116th-anniversary-beige-polo-front.webp",
       "tile": "/assets/jr-collection/corinthians-116th-anniversary-beige-polo-front.webp",
       "backImage": "/assets/jr-collection/corinthians-116th-anniversary-beige-polo-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/jr-corinthians-116th-anniversary-beige-polo.webp"
     },
     {
       "id": "jr-algeria-2026-pre-match-white-green",
@@ -1499,7 +1742,8 @@
       "image": "/assets/jr-collection/algeria-2026-pre-match-white-green-front.webp",
       "tile": "/assets/jr-collection/algeria-2026-pre-match-white-green-front.webp",
       "backImage": "/assets/jr-collection/algeria-2026-pre-match-white-green-back.webp",
-      "backLabel": "Back reconstruction"
+      "backLabel": "Back reconstruction",
+      "rackImage": "/assets/wardrobe-studio/jr-algeria-2026-pre-match-white-green.webp"
     },
     {
       "id": "jr-chelsea-2026-27-away-usdc-world-champions",
@@ -1683,7 +1927,8 @@
       "image": "/assets/jr-collection/arsenal-black-white-graphic-henley-front.webp",
       "tile": "/assets/jr-collection/arsenal-black-white-graphic-henley-front.webp",
       "backImage": "/assets/jr-collection/arsenal-black-white-graphic-henley-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-black-white-graphic-henley.webp"
     },
     {
       "id": "jr-arsenal-black-red-graphic-henley",
@@ -1706,7 +1951,8 @@
       "image": "/assets/jr-collection/arsenal-black-red-graphic-henley-front.webp",
       "tile": "/assets/jr-collection/arsenal-black-red-graphic-henley-front.webp",
       "backImage": "/assets/jr-collection/arsenal-black-red-graphic-henley-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-black-red-graphic-henley.webp"
     },
     {
       "id": "jr-arsenal-red-white-graphic-henley",
@@ -1729,7 +1975,8 @@
       "image": "/assets/jr-collection/arsenal-red-white-graphic-henley-front.webp",
       "tile": "/assets/jr-collection/arsenal-red-white-graphic-henley-front.webp",
       "backImage": "/assets/jr-collection/arsenal-red-white-graphic-henley-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-red-white-graphic-henley.webp"
     },
     {
       "id": "jr-arsenal-green-white-graphic-henley",
@@ -1752,7 +1999,8 @@
       "image": "/assets/jr-collection/arsenal-green-white-graphic-henley-front.webp",
       "tile": "/assets/jr-collection/arsenal-green-white-graphic-henley-front.webp",
       "backImage": "/assets/jr-collection/arsenal-green-white-graphic-henley-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-green-white-graphic-henley.webp"
     },
     {
       "id": "jr-arsenal-2025-26-champions-claret-polo",
@@ -1775,7 +2023,8 @@
       "image": "/assets/jr-collection/arsenal-2025-26-champions-claret-polo-front.webp",
       "tile": "/assets/jr-collection/arsenal-2025-26-champions-claret-polo-front.webp",
       "backImage": "/assets/jr-collection/arsenal-2025-26-champions-claret-polo-back.webp",
-      "backLabel": "Back preview"
+      "backLabel": "Back preview",
+      "rackImage": "/assets/wardrobe-studio/jr-arsenal-2025-26-champions-claret-polo.webp"
     },
     {
       "id": "jr-chelsea-2026-27-away-sponsorless-world-champions",
@@ -1890,7 +2139,8 @@
       "newPhotos": true,
       "image": "/assets/stock-studio/paris-saint-germain-2025-26-black-red-gold-special-edition-front.webp",
       "tile": "/assets/stock-studio/paris-saint-germain-2025-26-black-red-gold-special-edition-tile.webp",
-      "versionNote": "Version to confirm"
+      "versionNote": "Version to confirm",
+      "rackImage": "/assets/wardrobe-studio/psg-gold.webp"
     },
     {
       "id": "liverpool-home-2026-27",
@@ -2453,7 +2703,7 @@
       "subtitle": "2026 Home",
       "category": "International Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2463,10 +2713,16 @@
         "XXL": "check"
       },
       "newPhotos": true,
-      "image": "/assets/stock-studio/england-2026-home-front.webp",
-      "tile": "/assets/stock-studio/england-2026-home-tile.webp",
-      "backImage": "/assets/stock-studio/england-2026-home-back.webp",
-      "backLabel": "Back · studio reconstruction"
+      "image": "/assets/matchday-stock/england-home-2026-27-front.webp",
+      "tile": "/assets/matchday-stock/england-home-2026-27-tile.webp",
+      "backImage": "/assets/matchday-stock/england-home-2026-27-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "gallery": [
+        [
+          "Alternate front",
+          "/assets/stock-studio/england-2026-home-front.webp"
+        ]
+      ]
     },
     {
       "id": "england-away-2026-27",
@@ -2477,7 +2733,7 @@
       "subtitle": "2026 Away",
       "category": "International Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2487,10 +2743,16 @@
         "XXL": "check"
       },
       "newPhotos": true,
-      "image": "/assets/stock-studio/england-2026-away-front.webp",
-      "tile": "/assets/stock-studio/england-2026-away-tile.webp",
-      "backImage": "/assets/stock-studio/england-2026-away-back.webp",
-      "backLabel": "Back · studio reconstruction"
+      "image": "/assets/matchday-stock/england-away-2026-27-front.webp",
+      "tile": "/assets/matchday-stock/england-away-2026-27-tile.webp",
+      "backImage": "/assets/matchday-stock/england-away-2026-27-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "gallery": [
+        [
+          "Alternate front",
+          "/assets/stock-studio/england-2026-away-front.webp"
+        ]
+      ]
     },
     {
       "id": "morocco-home-2026-27",
@@ -2872,7 +3134,8 @@
       "tile": "/assets/stock-studio/spain-maroon-heritage-special-tile.webp",
       "versionNote": "Version to confirm",
       "backImage": "/assets/stock-studio/spain-maroon-heritage-special-back.webp",
-      "backLabel": "Back · studio reconstruction"
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/jr-photo-spain-burgundy-and-gold.webp"
     },
     {
       "id": "jr-photo-fc-metz-white-with-teal-collar",
@@ -3334,7 +3597,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3344,10 +3607,16 @@
         "XXL": "check"
       },
       "newPhotos": true,
-      "image": "/assets/stock-studio/france-2026-home-front.webp",
-      "tile": "/assets/stock-studio/france-2026-home-tile.webp",
-      "backImage": "/assets/stock-studio/france-2026-home-back.webp",
-      "backLabel": "Back · studio reconstruction"
+      "image": "/assets/matchday-stock/jr-photo-france-blue-diagonal-stripe-polo-front.webp",
+      "tile": "/assets/matchday-stock/jr-photo-france-blue-diagonal-stripe-polo-tile.webp",
+      "backImage": "/assets/matchday-stock/jr-photo-france-blue-diagonal-stripe-polo-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "gallery": [
+        [
+          "Alternate front",
+          "/assets/stock-studio/france-2026-home-front.webp"
+        ]
+      ]
     },
     {
       "id": "jr-photo-tigres-uanl-navy-and-yellow-away",
@@ -3467,7 +3736,8 @@
       "tile": "/assets/stock-studio/arsenal-green-special-edition-tile.webp",
       "versionNote": "Version to confirm",
       "backImage": "/assets/stock-studio/arsenal-green-special-edition-back.webp",
-      "backLabel": "Back · studio reconstruction"
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/studio-arsenal-green-special-edition.webp"
     },
     {
       "id": "studio-arsenal-red-white-brushstroke-collage",
@@ -3651,7 +3921,8 @@
       "newPhotos": true,
       "image": "/assets/stock-studio/club-america-pale-yellow-trefoil-retro-front.webp",
       "tile": "/assets/stock-studio/club-america-pale-yellow-trefoil-retro-tile.webp",
-      "versionNote": "Version to confirm"
+      "versionNote": "Version to confirm",
+      "rackImage": "/assets/wardrobe-studio/studio-club-america-pale-yellow-trefoil-retro.webp"
     },
     {
       "id": "studio-eintracht-frankfurt-2026-27-home",
@@ -3698,7 +3969,8 @@
       "newPhotos": true,
       "image": "/assets/stock-studio/england-2026-red-gold-special-edition-front.webp",
       "tile": "/assets/stock-studio/england-2026-red-gold-special-edition-tile.webp",
-      "versionNote": "Version to confirm"
+      "versionNote": "Version to confirm",
+      "rackImage": "/assets/wardrobe-studio/studio-england-2026-red-gold-special-edition.webp"
     },
     {
       "id": "studio-france-navy-gold-ornamental-sleeves",
@@ -3768,7 +4040,8 @@
       "image": "/assets/stock-studio/germany-2026-special-edition-black-gold-front.webp",
       "tile": "/assets/stock-studio/germany-2026-special-edition-black-gold-tile.webp",
       "backImage": "/assets/stock-studio/germany-2026-special-edition-black-gold-back.webp",
-      "backLabel": "Back · studio reconstruction"
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/studio-germany-2026-special-edition-black-gold.webp"
     },
     {
       "id": "studio-iraq-2026-away",
@@ -3980,7 +4253,8 @@
       "image": "/assets/stock-studio/manchester-united-1990s-retro-red-black-vneck-front.webp",
       "tile": "/assets/stock-studio/manchester-united-1990s-retro-red-black-vneck-tile.webp",
       "backImage": "/assets/stock-studio/manchester-united-1990s-retro-red-black-vneck-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/studio-manchester-united-1990s-retro-red-black-vneck.webp"
     },
     {
       "id": "studio-manchester-united-2026-27-stealth-blackout-special",
@@ -4004,7 +4278,8 @@
       "image": "/assets/stock-studio/manchester-united-2026-27-stealth-blackout-special-front.webp",
       "tile": "/assets/stock-studio/manchester-united-2026-27-stealth-blackout-special-tile.webp",
       "backImage": "/assets/stock-studio/manchester-united-2026-27-stealth-blackout-special-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/studio-manchester-united-2026-27-stealth-blackout-special.webp"
     },
     {
       "id": "studio-manchester-united-2026-27-third-cream",
@@ -4055,28 +4330,6 @@
       "backLabel": "Back"
     },
     {
-      "id": "studio-manchester-united-crimson-sharp-special",
-      "club": "Manchester United",
-      "type": "Short Sleeve",
-      "price": null,
-      "stock": "check",
-      "sizes": {
-        "S": "check",
-        "M": "check",
-        "L": "check",
-        "XL": "check",
-        "XXL": "check"
-      },
-      "subtitle": "Crimson Sharp Special",
-      "side": "Special",
-      "badge": "Special",
-      "category": "Special / Retro",
-      "vintage": false,
-      "newPhotos": true,
-      "image": "/assets/stock-studio/manchester-united-crimson-sharp-special-front.webp",
-      "tile": "/assets/stock-studio/manchester-united-crimson-sharp-special-tile.webp"
-    },
-    {
       "id": "studio-manchester-united-red-white-side-panels-polo-snapdragon",
       "club": "Manchester United",
       "type": "Short Sleeve",
@@ -4121,7 +4374,8 @@
       "image": "/assets/stock-studio/manchester-united-retro-black-flame-sharp-front.webp",
       "tile": "/assets/stock-studio/manchester-united-retro-black-flame-sharp-tile.webp",
       "backImage": "/assets/stock-studio/manchester-united-retro-black-flame-sharp-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/studio-manchester-united-retro-black-flame-sharp.webp"
     },
     {
       "id": "studio-manchester-united-retro-red-black-gradient-polo",
@@ -4145,7 +4399,8 @@
       "image": "/assets/stock-studio/manchester-united-retro-red-black-gradient-polo-front.webp",
       "tile": "/assets/stock-studio/manchester-united-retro-red-black-gradient-polo-tile.webp",
       "backImage": "/assets/stock-studio/manchester-united-retro-red-black-gradient-polo-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/studio-manchester-united-retro-red-black-gradient-polo.webp"
     },
     {
       "id": "studio-manchester-united-spiderman-crimson-sharp-special",
@@ -4169,7 +4424,8 @@
       "image": "/assets/stock-studio/manchester-united-spiderman-crimson-sharp-special-front.webp",
       "tile": "/assets/stock-studio/manchester-united-spiderman-crimson-sharp-special-tile.webp",
       "backImage": "/assets/stock-studio/manchester-united-spiderman-crimson-sharp-special-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/studio-manchester-united-spiderman-crimson-sharp-special.webp"
     },
     {
       "id": "studio-manchester-united-white-red-polo-snapdragon-sleeve-patch",
@@ -4287,7 +4543,8 @@
       "newPhotos": true,
       "image": "/assets/stock-studio/paris-saint-germain-2026-27-special-edition-paint-splatter-player-version-front.webp",
       "tile": "/assets/stock-studio/paris-saint-germain-2026-27-special-edition-paint-splatter-player-version-tile.webp",
-      "versionNote": "Version to confirm"
+      "versionNote": "Version to confirm",
+      "rackImage": "/assets/wardrobe-studio/studio-paris-saint-germain-2026-27-special-edition-paint-splatter-player-version.webp"
     },
     {
       "id": "studio-paris-saint-germain-black-iridescent-centre-jordan",
@@ -4614,6 +4871,2078 @@
       "tile": "/assets/stock-studio/west-ham-united-2026-27-third-bubbles-tile.webp",
       "backImage": "/assets/stock-studio/west-ham-united-2026-27-third-bubbles-back.webp",
       "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "simba-home",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Simba SC",
+      "subtitle": "Home 2026/27 (Red)",
+      "type": "Short Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Local",
+      "image": "/assets/matchday-stock/simba-home-front.webp",
+      "tile": "/assets/matchday-stock/simba-home-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/simba-home-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "yanga-home",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Young Africans SC",
+      "subtitle": "Home 2026/27 (Green)",
+      "type": "Short Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Local",
+      "image": "/assets/matchday-stock/yanga-home-front.webp",
+      "tile": "/assets/matchday-stock/yanga-home-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/yanga-home-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "simba-away",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Simba SC",
+      "subtitle": "Away 2026/27 (White/Red)",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Local",
+      "image": "/assets/matchday-stock/simba-away-front.webp",
+      "tile": "/assets/matchday-stock/simba-away-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/simba-away-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "simba-third",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Simba SC",
+      "subtitle": "Third 2026/27 (Blue)",
+      "type": "Short Sleeve",
+      "side": "Third",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Local",
+      "image": "/assets/matchday-stock/simba-third-front.webp",
+      "tile": "/assets/matchday-stock/simba-third-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/simba-third-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "simba-caf-home",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Simba SC",
+      "subtitle": "CAF CHAMPIONS LEAGUE Home (Red)",
+      "type": "Short Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "CAF",
+      "image": "/assets/matchday-stock/simba-caf-home-front.webp",
+      "tile": "/assets/matchday-stock/simba-caf-home-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/simba-caf-home-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "simba-caf-away",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Simba SC",
+      "subtitle": "CAF CHAMPIONS LEAGUE Away (White)",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "CAF",
+      "image": "/assets/matchday-stock/simba-caf-away-front.webp",
+      "tile": "/assets/matchday-stock/simba-caf-away-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/simba-caf-away-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "simba-caf-third",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Simba SC",
+      "subtitle": "CAF CHAMPIONS LEAGUE Third (Blue)",
+      "type": "Short Sleeve",
+      "side": "Third",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "CAF",
+      "image": "/assets/matchday-stock/simba-caf-third-front.webp",
+      "tile": "/assets/matchday-stock/simba-caf-third-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/simba-caf-third-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "yanga-away",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Young Africans SC",
+      "subtitle": "Away 2026/27 (Yellow)",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Local",
+      "image": "/assets/matchday-stock/yanga-away-front.webp",
+      "tile": "/assets/matchday-stock/yanga-away-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/yanga-away-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "yanga-third",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Young Africans SC",
+      "subtitle": "Third 2026/27 (Black)",
+      "type": "Short Sleeve",
+      "side": "Third",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Local",
+      "image": "/assets/matchday-stock/yanga-third-front.webp",
+      "tile": "/assets/matchday-stock/yanga-third-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/yanga-third-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "yanga-caf-home",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Young Africans SC",
+      "subtitle": "CAF CHAMPIONS LEAGUE Home (Green)",
+      "type": "Short Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "CAF",
+      "image": "/assets/matchday-stock/yanga-caf-home-front.webp",
+      "tile": "/assets/matchday-stock/yanga-caf-home-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/yanga-caf-home-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "yanga-caf-away",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Young Africans SC",
+      "subtitle": "CAF CHAMPIONS LEAGUE Away (Yellow)",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "CAF",
+      "image": "/assets/matchday-stock/yanga-caf-away-front.webp",
+      "tile": "/assets/matchday-stock/yanga-caf-away-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/yanga-caf-away-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "yanga-caf-third",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Young Africans SC",
+      "subtitle": "CAF CHAMPIONS LEAGUE Third (Black)",
+      "type": "Short Sleeve",
+      "side": "Third",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "CAF",
+      "image": "/assets/matchday-stock/yanga-caf-third-front.webp",
+      "tile": "/assets/matchday-stock/yanga-caf-third-tile.webp",
+      "price": 45000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/yanga-caf-third-back.webp",
+      "backLabel": "Back"
+    },
+    {
+      "id": "rm-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "White, Forest & Burgundy Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/rm-training-front.webp",
+      "tile": "/assets/matchday-stock/rm-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "fra-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "France",
+      "subtitle": "Mint & Black Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/fra-training-front.webp",
+      "tile": "/assets/matchday-stock/fra-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "bay-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Bayern Munich",
+      "subtitle": "Navy & Red Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/bay-training-front.webp",
+      "tile": "/assets/matchday-stock/bay-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "mun-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Manchester United",
+      "subtitle": "Red & Black Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/mun-training-front.webp",
+      "tile": "/assets/matchday-stock/mun-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "liv-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "Silver & Red AXA Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/liv-training-front.webp",
+      "tile": "/assets/matchday-stock/liv-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "mun-training-black",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Manchester United",
+      "subtitle": "Black & Red Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/mun-training-black-front.webp",
+      "tile": "/assets/matchday-stock/mun-training-black-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "barca-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Barcelona",
+      "subtitle": "Purple & Gold Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/barca-training-front.webp",
+      "tile": "/assets/matchday-stock/barca-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "acm-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "AC Milan",
+      "subtitle": "Charcoal & Red eFootball Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/acm-training-front.webp",
+      "tile": "/assets/matchday-stock/acm-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "liverpool-red-axa-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "Red AXA Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/liverpool-red-axa-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/liverpool-red-axa-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "barcelona-navy-gold-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Barcelona",
+      "subtitle": "Navy & Gold Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/barcelona-navy-gold-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/barcelona-navy-gold-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "liverpool-black-axa-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "Black AXA Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/liverpool-black-axa-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/liverpool-black-axa-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "real-madrid-teal-pink-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "Teal & Pink Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/real-madrid-teal-pink-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/real-madrid-teal-pink-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "che-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Chelsea",
+      "subtitle": "Pale Blue BingX Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/che-training-front.webp",
+      "tile": "/assets/matchday-stock/che-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "psg-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "PSG",
+      "subtitle": "Pale Blue & Pink Qatar Airways Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/psg-training-front.webp",
+      "tile": "/assets/matchday-stock/psg-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "mci-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Man City",
+      "subtitle": "Grey & Gold Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/mci-training-front.webp",
+      "tile": "/assets/matchday-stock/mci-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "rm-training-white",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "Ivory & Burgundy Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/rm-training-white-front.webp",
+      "tile": "/assets/matchday-stock/rm-training-white-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "chelsea-royal-blue-yellow-bingx-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Chelsea",
+      "subtitle": "Royal Blue & Yellow BingX Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/chelsea-royal-blue-yellow-bingx-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/chelsea-royal-blue-yellow-bingx-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "por-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Portugal",
+      "subtitle": "Red & Teal Sagres Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/por-training-front.webp",
+      "tile": "/assets/matchday-stock/por-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "france-royal-blue-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "France",
+      "subtitle": "Royal Blue Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/france-royal-blue-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/france-royal-blue-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "inter-milan-blue-qatar-airways-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Inter Milan",
+      "subtitle": "Blue Qatar Airways Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/inter-milan-blue-qatar-airways-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/inter-milan-blue-qatar-airways-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "bra-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Brazil",
+      "subtitle": "Aqua Guaraná Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/bra-training-front.webp",
+      "tile": "/assets/matchday-stock/bra-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "chelsea-black-yellow-bingx-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Chelsea",
+      "subtitle": "Black & Yellow BingX Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/chelsea-black-yellow-bingx-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/chelsea-black-yellow-bingx-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "psg-pale-blue-pink-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "PSG",
+      "subtitle": "Pale Blue & Pink Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/psg-pale-blue-pink-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/psg-pale-blue-pink-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "atm-training",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Atlético Madrid",
+      "subtitle": "Black Visit Rwanda Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/atm-training-front.webp",
+      "tile": "/assets/matchday-stock/atm-training-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "arsenal-navy-red-yellow-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "Navy, Red & Yellow Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/arsenal-navy-red-yellow-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/arsenal-navy-red-yellow-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "arsenal-black-orange-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "Black & Orange Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/arsenal-black-orange-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/arsenal-black-orange-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "psg-ice-blue-navy-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "PSG",
+      "subtitle": "Ice Blue & Navy Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/psg-ice-blue-navy-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/psg-ice-blue-navy-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "real-madrid-white-burgundy-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "White & Burgundy Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/real-madrid-white-burgundy-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/real-madrid-white-burgundy-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "barcelona-crimson-navy-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Barcelona",
+      "subtitle": "Crimson & Navy Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/barcelona-crimson-navy-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/barcelona-crimson-navy-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "chelsea-royal-blue-bingx-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Chelsea",
+      "subtitle": "Royal Blue BingX Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/chelsea-royal-blue-bingx-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/chelsea-royal-blue-bingx-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "barcelona-crimson-gold-sleeveless-training-set-training-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Barcelona",
+      "subtitle": "Crimson & Gold Sleeveless Training Set",
+      "type": "Training Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Training",
+      "image": "/assets/matchday-stock/barcelona-crimson-gold-sleeveless-training-set-training-kit-front.webp",
+      "tile": "/assets/matchday-stock/barcelona-crimson-gold-sleeveless-training-set-training-kit-tile.webp",
+      "price": 35000,
+      "newPhotos": true
+    },
+    {
+      "id": "rm-track",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "White & Grey Quarter-Zip Track Top",
+      "type": "Track Top",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Track top",
+      "image": "/assets/matchday-stock/rm-track-front.webp",
+      "tile": "/assets/matchday-stock/rm-track-tile.webp",
+      "price": 40000,
+      "newPhotos": true
+    },
+    {
+      "id": "mun-track",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Manchester United",
+      "subtitle": "Red & Black Quarter-Zip Track Top",
+      "type": "Track Top",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Track top",
+      "image": "/assets/matchday-stock/mun-track-front.webp",
+      "tile": "/assets/matchday-stock/mun-track-tile.webp",
+      "price": 40000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/mun-track-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "ars-track",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "Black & Orange Quarter-Zip Track Top",
+      "type": "Track Top",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Track top",
+      "image": "/assets/matchday-stock/ars-track-front.webp",
+      "tile": "/assets/matchday-stock/ars-track-tile.webp",
+      "price": 40000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/ars-track-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "rm-track-teal",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "Teal & Burgundy Quarter-Zip Track Top",
+      "type": "Track Top",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Track top",
+      "image": "/assets/matchday-stock/rm-track-teal-front.webp",
+      "tile": "/assets/matchday-stock/rm-track-teal-tile.webp",
+      "price": 40000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/rm-track-teal-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "rm-track-offwhite",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "Ivory & Burgundy Quarter-Zip Track Top",
+      "type": "Track Top",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Track top",
+      "image": "/assets/matchday-stock/rm-track-offwhite-front.webp",
+      "tile": "/assets/matchday-stock/rm-track-offwhite-tile.webp",
+      "price": 40000,
+      "newPhotos": true
+    },
+    {
+      "id": "liv-track",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "White & Black AXA Quarter-Zip Track Top",
+      "type": "Track Top",
+      "side": null,
+      "vintage": false,
+      "category": "Training Kits",
+      "badge": "Track top",
+      "image": "/assets/matchday-stock/liv-track-front.webp",
+      "tile": "/assets/matchday-stock/liv-track-tile.webp",
+      "price": 40000,
+      "newPhotos": true
+    },
+    {
+      "id": "spain-2026-away-ivory-burgundy-kids-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Spain",
+      "subtitle": "2026 Away · Ivory & Burgundy",
+      "type": "Kids Kit",
+      "side": "Away",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/spain-2026-away-ivory-burgundy-kids-kit-front.webp",
+      "tile": "/assets/matchday-stock/spain-2026-away-ivory-burgundy-kids-kit-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/spain-2026-away-ivory-burgundy-kids-kit-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "al-nassr-2025-26-home-yellow-navy-kafd-kids-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Al Nassr",
+      "subtitle": "2025/26 Home · Yellow & Navy KAFD",
+      "type": "Kids Kit",
+      "side": "Home",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/al-nassr-2025-26-home-yellow-navy-kafd-kids-kit-front.webp",
+      "tile": "/assets/matchday-stock/al-nassr-2025-26-home-yellow-navy-kafd-kids-kit-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/al-nassr-2025-26-home-yellow-navy-kafd-kids-kit-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "rm-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "2026/27 Home · White & Burgundy",
+      "type": "Kids Kit",
+      "side": "Home",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/rm-kids-front.webp",
+      "tile": "/assets/matchday-stock/rm-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/rm-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "mun-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Manchester United",
+      "subtitle": "2026/27 Third · Cream",
+      "type": "Kids Kit",
+      "side": "Third",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/mun-kids-front.webp",
+      "tile": "/assets/matchday-stock/mun-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/mun-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "spain-2026-home-red-pinstripes-kids-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Spain",
+      "subtitle": "2026 Home · Red Pinstripes",
+      "type": "Kids Kit",
+      "side": "Home",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/spain-2026-home-red-pinstripes-kids-kit-front.webp",
+      "tile": "/assets/matchday-stock/spain-2026-home-red-pinstripes-kids-kit-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/spain-2026-home-red-pinstripes-kids-kit-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "liv-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "2026/27 Away · White & Burgundy",
+      "type": "Kids Kit",
+      "side": "Away",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/liv-kids-front.webp",
+      "tile": "/assets/matchday-stock/liv-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/liv-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "ars-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "2026/27 Away · Navy & Yellow",
+      "type": "Kids Kit",
+      "side": "Away",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/ars-kids-front.webp",
+      "tile": "/assets/matchday-stock/ars-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/ars-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "barca-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Barcelona",
+      "subtitle": "2026/27 Home · Blaugrana",
+      "type": "Kids Kit",
+      "side": "Home",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/barca-kids-front.webp",
+      "tile": "/assets/matchday-stock/barca-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/barca-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "real-madrid-2026-27-away-dark-green-kids-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "2026/27 Away · Dark Green",
+      "type": "Kids Kit",
+      "side": "Away",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/real-madrid-2026-27-away-dark-green-kids-kit-front.webp",
+      "tile": "/assets/matchday-stock/real-madrid-2026-27-away-dark-green-kids-kit-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/real-madrid-2026-27-away-dark-green-kids-kit-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "inter-miami-2025-26-fortitude-away-black-pink-kids-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Inter Miami",
+      "subtitle": "2025/26 Fortitude Away · Black & Pink",
+      "type": "Kids Kit",
+      "side": "Away",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/inter-miami-2025-26-fortitude-away-black-pink-kids-kit-front.webp",
+      "tile": "/assets/matchday-stock/inter-miami-2025-26-fortitude-away-black-pink-kids-kit-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/inter-miami-2025-26-fortitude-away-black-pink-kids-kit-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "chelsea-2026-27-home-blue-gold-kids-kit",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Chelsea",
+      "subtitle": "2026/27 Home · Blue & Gold",
+      "type": "Kids Kit",
+      "side": "Home",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/chelsea-2026-27-home-blue-gold-kids-kit-front.webp",
+      "tile": "/assets/matchday-stock/chelsea-2026-27-home-blue-gold-kids-kit-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/chelsea-2026-27-home-blue-gold-kids-kit-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "ajax-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Ajax",
+      "subtitle": "2025/26 Home · Red & White",
+      "type": "Kids Kit",
+      "side": "Home",
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/ajax-kids-front.webp",
+      "tile": "/assets/matchday-stock/ajax-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/ajax-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "arg-kids",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Argentina",
+      "subtitle": "2025 Pink Training Set · AFA",
+      "type": "Kids Kit",
+      "side": null,
+      "vintage": false,
+      "category": "Kids Kits",
+      "badge": "Kids",
+      "image": "/assets/matchday-stock/arg-kids-front.webp",
+      "tile": "/assets/matchday-stock/arg-kids-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/arg-kids-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "ars-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "2026/27 Home · Red & White",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/ars-ls-front.webp",
+      "tile": "/assets/matchday-stock/ars-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/ars-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "liverpool-2026-27-away-white-burgundy-long-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "2026/27 Away · White & Burgundy",
+      "type": "Long Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/liverpool-2026-27-away-white-burgundy-long-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/liverpool-2026-27-away-white-burgundy-long-sleeve-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/liverpool-2026-27-away-white-burgundy-long-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "rm-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "2026/27 Home · White & Burgundy",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/rm-ls-front.webp",
+      "tile": "/assets/matchday-stock/rm-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/rm-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "mex-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Mexico",
+      "subtitle": "2026 Away · White Trefoil",
+      "type": "Long Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/mex-ls-front.webp",
+      "tile": "/assets/matchday-stock/mex-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/mex-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "mun-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Manchester United",
+      "subtitle": "2026/27 Away · Royal Blue",
+      "type": "Long Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/mun-ls-front.webp",
+      "tile": "/assets/matchday-stock/mun-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/mun-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "ars-ls-third",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "2026/27 Third · Pale Yellow",
+      "type": "Long Sleeve",
+      "side": "Third",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Third",
+      "image": "/assets/matchday-stock/ars-ls-third-front.webp",
+      "tile": "/assets/matchday-stock/ars-ls-third-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/ars-ls-third-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "che-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Chelsea",
+      "subtitle": "2026/27 Home · Blue & Gold",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/che-ls-front.webp",
+      "tile": "/assets/matchday-stock/che-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/che-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "int-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Inter Milan",
+      "subtitle": "2026/27 Home · Black & Blue",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/int-ls-front.webp",
+      "tile": "/assets/matchday-stock/int-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/int-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "ars-ls-away",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Arsenal",
+      "subtitle": "2026/27 Away · Navy & Yellow",
+      "type": "Long Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/ars-ls-away-front.webp",
+      "tile": "/assets/matchday-stock/ars-ls-away-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/ars-ls-away-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "bay-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Bayern Munich",
+      "subtitle": "2026/27 Home · Red Pinstripes",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/bay-ls-front.webp",
+      "tile": "/assets/matchday-stock/bay-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/bay-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "liv-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Liverpool",
+      "subtitle": "2026/27 Third · Black & Burgundy",
+      "type": "Long Sleeve",
+      "side": "Third",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Third",
+      "image": "/assets/matchday-stock/liv-ls-front.webp",
+      "tile": "/assets/matchday-stock/liv-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/liv-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "france-2026-away-mint-long-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "France",
+      "subtitle": "2026 Away · Mint",
+      "type": "Long Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/france-2026-away-mint-long-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/france-2026-away-mint-long-sleeve-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/france-2026-away-mint-long-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "manchester-united-2026-27-home-red-polo-long-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Manchester United",
+      "subtitle": "2026/27 Home · Red Polo",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/manchester-united-2026-27-home-red-polo-long-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/manchester-united-2026-27-home-red-polo-long-sleeve-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/manchester-united-2026-27-home-red-polo-long-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "man-city-2026-27-home-sky-blue-gradient-long-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Man City",
+      "subtitle": "2026/27 Home · Sky Blue Gradient",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/man-city-2026-27-home-sky-blue-gradient-long-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/man-city-2026-27-home-sky-blue-gradient-long-sleeve-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/man-city-2026-27-home-sky-blue-gradient-long-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "rm-ls-away",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Real Madrid",
+      "subtitle": "2026/27 Away · Dark Green",
+      "type": "Long Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/rm-ls-away-front.webp",
+      "tile": "/assets/matchday-stock/rm-ls-away-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/rm-ls-away-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "uru-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Uruguay",
+      "subtitle": "2026 Home · Sky Blue Polo",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/uru-ls-front.webp",
+      "tile": "/assets/matchday-stock/uru-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/uru-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "psg-ls",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "PSG",
+      "subtitle": "2026/27 Home · Centre Stripe",
+      "type": "Long Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "Club Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/psg-ls-front.webp",
+      "tile": "/assets/matchday-stock/psg-ls-tile.webp",
+      "price": 32000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/psg-ls-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "portugal-2026-away-ocean-waves-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Portugal",
+      "subtitle": "2026 Away · Ocean Waves",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/portugal-2026-away-ocean-waves-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/portugal-2026-away-ocean-waves-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/portugal-2026-away-ocean-waves-short-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "france-2026-away-liberte-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "France",
+      "subtitle": "2026 Away · Liberté",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/france-2026-away-liberte-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/france-2026-away-liberte-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/france-2026-away-liberte-short-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "brazil-2026-away-jordan-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Brazil",
+      "subtitle": "2026 Away · Jordan",
+      "type": "Short Sleeve",
+      "side": "Away",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Away",
+      "image": "/assets/matchday-stock/brazil-2026-away-jordan-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/brazil-2026-away-jordan-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/brazil-2026-away-jordan-short-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "brazil-2026-home-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Brazil",
+      "subtitle": "2026 Home",
+      "type": "Short Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/brazil-2026-home-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/brazil-2026-home-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/brazil-2026-home-short-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "portugal-eusebio-pantera-negra-special-edition-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Portugal",
+      "subtitle": "Eusébio · Pantera Negra Special Edition",
+      "type": "Short Sleeve",
+      "side": "Special",
+      "vintage": false,
+      "category": "Special / Retro",
+      "badge": "Special",
+      "image": "/assets/matchday-stock/portugal-eusebio-pantera-negra-special-edition-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/portugal-eusebio-pantera-negra-special-edition-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/portugal-eusebio-pantera-negra-special-edition-short-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/portugal-eusebio-pantera-negra-special-edition-short-sleeve-rack.webp",
+      "includesHanger": true
+    },
+    {
+      "id": "portugal-2026-home-red-waves-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Portugal",
+      "subtitle": "2026 Home · Red Waves",
+      "type": "Short Sleeve",
+      "side": "Home",
+      "vintage": false,
+      "category": "International Kits",
+      "badge": "Home",
+      "image": "/assets/matchday-stock/portugal-2026-home-red-waves-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/portugal-2026-home-red-waves-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/portugal-2026-home-red-waves-short-sleeve-back.webp",
+      "backLabel": "Back · studio reconstruction"
+    },
+    {
+      "id": "adidas-originals-black-white-trefoil-stripe-jersey-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "adidas Originals",
+      "subtitle": "Black & White · Trefoil Stripe Jersey",
+      "type": "Short Sleeve",
+      "side": "Special",
+      "vintage": false,
+      "category": "Special / Retro",
+      "badge": "Special",
+      "image": "/assets/matchday-stock/adidas-originals-black-white-trefoil-stripe-jersey-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/adidas-originals-black-white-trefoil-stripe-jersey-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "rackImage": "/assets/wardrobe-studio/adidas-originals-black-white-trefoil-stripe-jersey-short-sleeve-rack.webp",
+      "includesHanger": true
+    },
+    {
+      "id": "adidas-originals-green-white-trefoil-stripe-jersey-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "adidas Originals",
+      "subtitle": "Green & White · Trefoil Stripe Jersey",
+      "type": "Short Sleeve",
+      "side": "Special",
+      "vintage": false,
+      "category": "Special / Retro",
+      "badge": "Special",
+      "image": "/assets/matchday-stock/adidas-originals-green-white-trefoil-stripe-jersey-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/adidas-originals-green-white-trefoil-stripe-jersey-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "rackImage": "/assets/wardrobe-studio/adidas-originals-green-white-trefoil-stripe-jersey-short-sleeve-rack.webp",
+      "includesHanger": true
+    },
+    {
+      "id": "adidas-originals-white-red-trefoil-stripe-jersey-short-sleeve",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "adidas Originals",
+      "subtitle": "White & Red · Trefoil Stripe Jersey",
+      "type": "Short Sleeve",
+      "side": "Special",
+      "vintage": false,
+      "category": "Special / Retro",
+      "badge": "Special",
+      "image": "/assets/matchday-stock/adidas-originals-white-red-trefoil-stripe-jersey-short-sleeve-front.webp",
+      "tile": "/assets/matchday-stock/adidas-originals-white-red-trefoil-stripe-jersey-short-sleeve-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "rackImage": "/assets/wardrobe-studio/adidas-originals-white-red-trefoil-stripe-jersey-short-sleeve-rack.webp",
+      "includesHanger": true
+    },
+    {
+      "id": "barcelona-argentina-spain-nike-fan-edition",
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "club": "Barcelona",
+      "subtitle": "Barcelona × Argentina × Spain · Nike Fan Edition",
+      "type": "Short Sleeve",
+      "side": "Special",
+      "vintage": false,
+      "category": "Special / Retro",
+      "badge": "Special",
+      "image": "/assets/matchday-stock/barcelona-argentina-spain-nike-fan-edition-front.webp",
+      "tile": "/assets/matchday-stock/barcelona-argentina-spain-nike-fan-edition-tile.webp",
+      "price": 25000,
+      "newPhotos": true,
+      "backImage": "/assets/matchday-stock/barcelona-argentina-spain-nike-fan-edition-back.webp",
+      "backLabel": "Back",
+      "rackImage": "/assets/wardrobe-studio/barcelona-argentina-spain-nike-fan-edition-rack.webp",
+      "includesHanger": true
     }
   ],
   "prices": {
@@ -4621,7 +6950,8 @@
     "Long Sleeve": 32000,
     "Kids Kit": 25000,
     "Training Kit": 35000,
-    "Track Top": 40000
+    "Track Top": 40000,
+    "Dar club jersey": 45000
   },
   "sizes": [
     "S",
@@ -4666,6 +6996,18 @@
     [
       "Training Kits",
       "Training"
+    ],
+    [
+      "Long Sleeves",
+      "Long sleeves"
+    ],
+    [
+      "Short Sleeves",
+      "Short sleeves"
+    ],
+    [
+      "Track Tops",
+      "Track tops"
     ]
   ],
   "aliases": {
@@ -4811,7 +7153,11 @@
     "Atletico Mineiro",
     "Club America",
     "Raja Club Athletic",
-    "Venezia"
+    "Venezia",
+    "Simba SC",
+    "Young Africans SC",
+    "Ajax",
+    "adidas Originals"
   ],
   "nations": [
     "Argentina",
@@ -4823,7 +7169,10 @@
     "Portugal",
     "Spain",
     "Algeria",
-    "Iraq"
+    "Iraq",
+    "Brazil",
+    "Mexico",
+    "Uruguay"
   ],
   "statusLabels": {
     "in": "In stock",
@@ -4849,6 +7198,57 @@
       "barcelona-blackout-futura",
       "barcelona-kobe-burgundy",
       "barcelona-offwhite-retro"
+    ],
+    "Special": [
+      "barcelona-argentina-spain-nike-fan-edition",
+      "portugal-eusebio-pantera-negra-special-edition-short-sleeve",
+      "adidas-originals-black-white-trefoil-stripe-jersey-short-sleeve",
+      "adidas-originals-green-white-trefoil-stripe-jersey-short-sleeve",
+      "adidas-originals-white-red-trefoil-stripe-jersey-short-sleeve",
+      "rm-retro-white-purple",
+      "rm-hot-pink-geometric",
+      "rm-away",
+      "rm-white-monogram",
+      "rm-retro-royal-blue",
+      "barcelona-home-golf-wang",
+      "barcelona-teal-golf-wang",
+      "barcelona-cactus-jack",
+      "barcelona-olivia-rodrigo",
+      "barcelona-blackout-futura",
+      "barcelona-kobe-burgundy",
+      "barcelona-offwhite-retro",
+      "jr-argentina-2026-messi-farewell",
+      "jr-aston-villa-white-claret-gold-retro",
+      "jr-arsenal-white-gold-landmarks-polo",
+      "jr-al-nassr-navy-gold-kafd",
+      "jr-argentina-navy-retro-afa",
+      "jr-arsenal-yellow-navy-pinstripe-polo",
+      "jr-arsenal-teal-navy-gold-polo",
+      "jr-arsenal-navy-white-red-retro",
+      "jr-argentina-navy-sky-blue-messi-graphic",
+      "jr-como-1907-black-colour-crest",
+      "jr-arsenal-white-green-emirates-polo",
+      "jr-arsenal-black-gold-architectural-polo",
+      "jr-argentina-2026-messi-farewell-pre-match",
+      "jr-corinthians-116th-anniversary-beige-polo",
+      "jr-algeria-2026-pre-match-white-green",
+      "jr-arsenal-black-white-graphic-henley",
+      "jr-arsenal-black-red-graphic-henley",
+      "jr-arsenal-red-white-graphic-henley",
+      "jr-arsenal-green-white-graphic-henley",
+      "jr-arsenal-2025-26-champions-claret-polo",
+      "psg-gold",
+      "jr-photo-spain-burgundy-and-gold",
+      "studio-arsenal-green-special-edition",
+      "studio-club-america-pale-yellow-trefoil-retro",
+      "studio-england-2026-red-gold-special-edition",
+      "studio-germany-2026-special-edition-black-gold",
+      "studio-manchester-united-1990s-retro-red-black-vneck",
+      "studio-manchester-united-2026-27-stealth-blackout-special",
+      "studio-manchester-united-retro-black-flame-sharp",
+      "studio-manchester-united-retro-red-black-gradient-polo",
+      "studio-manchester-united-spiderman-crimson-sharp-special",
+      "studio-paris-saint-germain-2026-27-special-edition-paint-splatter-player-version"
     ]
   }
 }
