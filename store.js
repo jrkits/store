@@ -389,9 +389,13 @@ async function start() {
       const lens = button('', () => setZoom(!zoomed), 'gallery-lens');
       const stage = button('', () => setZoom(!zoomed), 'gallery-stage');
       let zoomed = false;
+      let selectedView = ['Front', front];
 
       function setZoom(active) {
         zoomed = active;
+        const [label, preview] = selectedView;
+        const source = asset((active && kit.zoomImages?.[label]) || preview);
+        if (image.getAttribute('src') !== source) image.src = source;
         frame.classList.toggle('magnified', active);
         for (const control of [lens, stage]) {
           control.setAttribute('aria-label', active ? 'Zoom out' : 'Zoom in');
@@ -434,7 +438,7 @@ async function start() {
         const views = gallery.map(([label, path]) => {
           const thumb = button('', () => {
             image.hidden = false;
-            image.src = asset(path);
+            selectedView = [label, path];
             image.alt = kit.club + ' ' + kit.subtitle + ' · ' + label;
             setZoom(false);
             views.forEach(other => other.setAttribute('aria-pressed', String(other === thumb)));

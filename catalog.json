@@ -4893,7 +4893,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/simba-home-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/simba-home-front.webp",
+        "Back": "/assets/matchday-stock/8k/simba-home-back.webp"
+      }
     },
     {
       "id": "yanga-home",
@@ -4917,7 +4921,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/yanga-home-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/yanga-home-front.webp",
+        "Back": "/assets/matchday-stock/8k/yanga-home-back.webp"
+      }
     },
     {
       "id": "simba-away",
@@ -4941,7 +4949,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/simba-away-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/simba-away-front.webp",
+        "Back": "/assets/matchday-stock/8k/simba-away-back.webp"
+      }
     },
     {
       "id": "simba-third",
@@ -4965,7 +4977,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/simba-third-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/simba-third-front.webp",
+        "Back": "/assets/matchday-stock/8k/simba-third-back.webp"
+      }
     },
     {
       "id": "simba-caf-home",
@@ -4989,7 +5005,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/simba-caf-home-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/simba-caf-home-front.webp",
+        "Back": "/assets/matchday-stock/8k/simba-caf-home-back.webp"
+      }
     },
     {
       "id": "simba-caf-away",
@@ -5013,7 +5033,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/simba-caf-away-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/simba-caf-away-front.webp",
+        "Back": "/assets/matchday-stock/8k/simba-caf-away-back.webp"
+      }
     },
     {
       "id": "simba-caf-third",
@@ -5037,7 +5061,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/simba-caf-third-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/simba-caf-third-front.webp",
+        "Back": "/assets/matchday-stock/8k/simba-caf-third-back.webp"
+      }
     },
     {
       "id": "yanga-away",
@@ -5061,7 +5089,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/yanga-away-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/yanga-away-front.webp",
+        "Back": "/assets/matchday-stock/8k/yanga-away-back.webp"
+      }
     },
     {
       "id": "yanga-third",
@@ -5085,7 +5117,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/yanga-third-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/yanga-third-front.webp",
+        "Back": "/assets/matchday-stock/8k/yanga-third-back.webp"
+      }
     },
     {
       "id": "yanga-caf-home",
@@ -5109,7 +5145,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/yanga-caf-home-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/yanga-caf-home-front.webp",
+        "Back": "/assets/matchday-stock/8k/yanga-caf-home-back.webp"
+      }
     },
     {
       "id": "yanga-caf-away",
@@ -5133,7 +5173,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/yanga-caf-away-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/yanga-caf-away-front.webp",
+        "Back": "/assets/matchday-stock/8k/yanga-caf-away-back.webp"
+      }
     },
     {
       "id": "yanga-caf-third",
@@ -5157,7 +5201,11 @@
       "price": 45000,
       "newPhotos": true,
       "backImage": "/assets/matchday-stock/yanga-caf-third-back.webp",
-      "backLabel": "Back"
+      "backLabel": "Back",
+      "zoomImages": {
+        "Front": "/assets/matchday-stock/8k/yanga-caf-third-front.webp",
+        "Back": "/assets/matchday-stock/8k/yanga-caf-third-back.webp"
+      }
     },
     {
       "id": "rm-training",
