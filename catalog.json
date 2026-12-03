@@ -494,7 +494,7 @@
       "badge": "Home",
       "image": "/assets/jr-collection/arsenal-2026-27-home-front.webp",
       "tile": "/assets/jr-collection/arsenal-2026-27-home-front.webp",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -517,7 +517,7 @@
       "badge": "Home",
       "image": "/assets/jr-collection/ac-milan-2026-27-home-front.webp",
       "tile": "/assets/jr-collection/ac-milan-2026-27-home-front.webp",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -540,7 +540,7 @@
       "badge": "Away",
       "image": "/assets/jr-collection/ac-milan-2026-27-away-front.webp",
       "tile": "/assets/jr-collection/ac-milan-2026-27-away-front.webp",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -563,7 +563,7 @@
       "badge": "Away",
       "image": "/assets/jr-collection/bayern-munich-2026-27-away-front.webp",
       "tile": "/assets/jr-collection/bayern-munich-2026-27-away-front.webp",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -586,7 +586,7 @@
       "badge": "Home",
       "image": "/assets/jr-collection/brighton-2026-27-home-front.webp",
       "tile": "/assets/jr-collection/brighton-2026-27-home-front.webp",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -609,7 +609,7 @@
       "badge": "Home",
       "image": "/assets/jr-collection/bayer-leverkusen-2026-27-home-front.webp",
       "tile": "/assets/jr-collection/bayer-leverkusen-2026-27-home-front.webp",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -880,7 +880,7 @@
     },
     {
       "id": "jr-argentina-2026-messi-farewell",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -904,7 +904,7 @@
     },
     {
       "id": "jr-argentina-2026-away-world-champions-badge",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -927,7 +927,7 @@
     },
     {
       "id": "jr-algeria-2026-away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -950,7 +950,7 @@
     },
     {
       "id": "jr-ac-milan-2026-27-third",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -973,7 +973,7 @@
     },
     {
       "id": "jr-as-roma-2026-27-away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -996,7 +996,7 @@
     },
     {
       "id": "jr-arsenal-2026-27-goalkeeper-1-grey",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "jr-arsenal-2026-27-home-league-patch",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1042,7 +1042,7 @@
     },
     {
       "id": "jr-como-1907-2026-27-home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1065,7 +1065,7 @@
     },
     {
       "id": "jr-atletico-madrid-2026-27-away-kraken",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1088,7 +1088,7 @@
     },
     {
       "id": "jr-as-monaco-2026-27-home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1111,7 +1111,7 @@
     },
     {
       "id": "jr-atlante-2026-27-away-110th-caliente",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "jr-aston-villa-2026-27-home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1157,7 +1157,7 @@
     },
     {
       "id": "jr-aston-villa-white-claret-gold-retro",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1181,7 +1181,7 @@
     },
     {
       "id": "jr-atlante-2026-27-home-110th-sponsorless",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "jr-besiktas-2026-27-third",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1227,7 +1227,7 @@
     },
     {
       "id": "jr-brighton-2026-27-third",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "jr-como-1907-2026-27-away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1273,7 +1273,7 @@
     },
     {
       "id": "jr-chivas-guadalajara-2026-27-home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "jr-chivas-guadalajara-2026-27-away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1319,7 +1319,7 @@
     },
     {
       "id": "jr-arsenal-white-gold-landmarks-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1343,7 +1343,7 @@
     },
     {
       "id": "jr-arsenal-2026-27-third",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1367,7 +1367,7 @@
     },
     {
       "id": "jr-atletico-madrid-2026-27-away-plain-sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1390,7 +1390,7 @@
     },
     {
       "id": "jr-al-nassr-navy-gold-kafd",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1414,7 +1414,7 @@
     },
     {
       "id": "jr-argentina-navy-retro-afa",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1438,7 +1438,7 @@
     },
     {
       "id": "jr-arsenal-yellow-navy-pinstripe-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "jr-arsenal-teal-navy-gold-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1486,7 +1486,7 @@
     },
     {
       "id": "jr-argentina-2026-messi-farewell-goalkeeper",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1509,7 +1509,7 @@
     },
     {
       "id": "jr-arsenal-navy-white-red-retro",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1533,7 +1533,7 @@
     },
     {
       "id": "jr-cd-olimpia-2026-27-home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1556,7 +1556,7 @@
     },
     {
       "id": "jr-argentina-navy-sky-blue-messi-graphic",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1580,7 +1580,7 @@
     },
     {
       "id": "jr-como-1907-black-colour-crest",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1604,7 +1604,7 @@
     },
     {
       "id": "jr-como-1907-2026-27-third",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1627,7 +1627,7 @@
     },
     {
       "id": "jr-arsenal-white-green-emirates-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1651,7 +1651,7 @@
     },
     {
       "id": "jr-arsenal-black-gold-architectural-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1675,7 +1675,7 @@
     },
     {
       "id": "jr-argentina-2026-messi-farewell-pre-match",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1699,7 +1699,7 @@
     },
     {
       "id": "jr-corinthians-116th-anniversary-beige-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1723,7 +1723,7 @@
     },
     {
       "id": "jr-algeria-2026-pre-match-white-green",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1747,7 +1747,7 @@
     },
     {
       "id": "jr-chelsea-2026-27-away-usdc-world-champions",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1770,7 +1770,7 @@
     },
     {
       "id": "jr-chelsea-2026-27-home-usdc",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "jr-argentina-2026-home-world-champions-badge",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1816,7 +1816,7 @@
     },
     {
       "id": "jr-arsenal-2026-27-away-league-patch",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1839,7 +1839,7 @@
     },
     {
       "id": "jr-al-nassr-2026-27-third-sponsorless",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1862,7 +1862,7 @@
     },
     {
       "id": "jr-al-nassr-2026-27-away-humain",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1885,7 +1885,7 @@
     },
     {
       "id": "jr-al-nassr-2026-27-home-humain",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1908,7 +1908,7 @@
     },
     {
       "id": "jr-arsenal-black-white-graphic-henley",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1932,7 +1932,7 @@
     },
     {
       "id": "jr-arsenal-black-red-graphic-henley",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1956,7 +1956,7 @@
     },
     {
       "id": "jr-arsenal-red-white-graphic-henley",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -1980,7 +1980,7 @@
     },
     {
       "id": "jr-arsenal-green-white-graphic-henley",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2004,7 +2004,7 @@
     },
     {
       "id": "jr-arsenal-2025-26-champions-claret-polo",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2028,7 +2028,7 @@
     },
     {
       "id": "jr-chelsea-2026-27-away-sponsorless-world-champions",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2051,7 +2051,7 @@
     },
     {
       "id": "jr-chelsea-2026-27-third-sponsorless-world-champions",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2074,7 +2074,7 @@
     },
     {
       "id": "jr-chelsea-2026-27-home-sponsorless-world-champions",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2151,7 +2151,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2175,7 +2175,7 @@
       "subtitle": "2026/27 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2199,7 +2199,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2223,7 +2223,7 @@
       "subtitle": "2026/27 Away Worker Bee",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2247,7 +2247,7 @@
       "subtitle": "2026/27 Home Kit",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2271,7 +2271,7 @@
       "subtitle": "2026/27 Away Royal Blue",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2295,7 +2295,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2319,7 +2319,7 @@
       "subtitle": "2026/27 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2343,7 +2343,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2367,7 +2367,7 @@
       "subtitle": "2026/27 Away Pink",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2391,7 +2391,7 @@
       "subtitle": "2026/27 Centenary Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2415,7 +2415,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2439,7 +2439,7 @@
       "subtitle": "2026/27 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2463,7 +2463,7 @@
       "subtitle": "2026/27 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2487,7 +2487,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2511,7 +2511,7 @@
       "subtitle": "2026/27 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2535,7 +2535,7 @@
       "subtitle": "2026/27 Home Sponsorless",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2559,7 +2559,7 @@
       "subtitle": "2026/27 Away Brickwork",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2583,7 +2583,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2607,7 +2607,7 @@
       "subtitle": "2026 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2631,7 +2631,7 @@
       "subtitle": "2026/27 Away Botanical Garden",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2655,7 +2655,7 @@
       "subtitle": "2026/27 Home World Champions",
       "category": "International Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2679,7 +2679,7 @@
       "subtitle": "2026/27 Away World Champions Two Stars",
       "category": "International Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2763,7 +2763,7 @@
       "subtitle": "2026 Home",
       "category": "International Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2787,7 +2787,7 @@
       "subtitle": "2026/27 Home",
       "category": "Club Kits",
       "badge": "Home",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2811,7 +2811,7 @@
       "subtitle": "2026/27 Away Black Gold",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2835,7 +2835,7 @@
       "subtitle": "2026/27 Away",
       "category": "Club Kits",
       "badge": "Away",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2859,7 +2859,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2883,7 +2883,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2907,7 +2907,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2931,7 +2931,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2955,7 +2955,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -2978,7 +2978,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3002,7 +3002,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3025,7 +3025,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3049,7 +3049,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3073,7 +3073,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3097,7 +3097,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3120,7 +3120,7 @@
       "side": "Special",
       "badge": "Special",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3146,7 +3146,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3170,7 +3170,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3194,7 +3194,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3217,7 +3217,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3241,7 +3241,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3265,7 +3265,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3288,7 +3288,7 @@
       "side": "Fourth",
       "badge": "Fourth",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3312,7 +3312,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3336,7 +3336,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3360,7 +3360,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3384,7 +3384,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3407,7 +3407,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3431,7 +3431,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3454,7 +3454,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3478,7 +3478,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3502,7 +3502,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3526,7 +3526,7 @@
       "side": null,
       "badge": "Jersey",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3549,7 +3549,7 @@
       "side": "Third",
       "badge": "Third",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3573,7 +3573,7 @@
       "side": "Home",
       "badge": "Home",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3627,7 +3627,7 @@
       "side": "Away",
       "badge": "Away",
       "vintage": false,
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3646,7 +3646,7 @@
       "id": "studio-afc-bournemouth-2026-27-home",
       "club": "AFC Bournemouth",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3670,7 +3670,7 @@
       "id": "studio-afc-bournemouth-2026-27-third",
       "club": "AFC Bournemouth",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3694,7 +3694,7 @@
       "id": "studio-arsenal-burgundy-white-sleeves-zip-neck-o2",
       "club": "Arsenal",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3717,7 +3717,7 @@
       "id": "studio-arsenal-green-special-edition",
       "club": "Arsenal",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3743,7 +3743,7 @@
       "id": "studio-arsenal-red-white-brushstroke-collage",
       "club": "Arsenal",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3766,7 +3766,7 @@
       "id": "studio-arsenal-royal-blue-gold-geometric",
       "club": "Arsenal",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3789,7 +3789,7 @@
       "id": "studio-atletico-mineiro-2026-third-orange",
       "club": "Atletico Mineiro",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3811,7 +3811,7 @@
       "id": "studio-barcelona-2027-28-home-leak-pinstripe-polo",
       "club": "Barcelona",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3834,7 +3834,7 @@
       "id": "studio-barcelona-blue-claret-half-and-half-sponsorless",
       "club": "Barcelona",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3857,7 +3857,7 @@
       "id": "studio-barcelona-navy-paint-splash-neon-spotify",
       "club": "Barcelona",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3880,7 +3880,7 @@
       "id": "studio-chelsea-2026-27-third-usdc",
       "club": "Chelsea",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3904,7 +3904,7 @@
       "id": "studio-club-america-pale-yellow-trefoil-retro",
       "club": "Club America",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3928,7 +3928,7 @@
       "id": "studio-eintracht-frankfurt-2026-27-home",
       "club": "Eintracht Frankfurt",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3952,7 +3952,7 @@
       "id": "studio-england-2026-red-gold-special-edition",
       "club": "England",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3976,7 +3976,7 @@
       "id": "studio-france-navy-gold-ornamental-sleeves",
       "club": "France",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -3999,7 +3999,7 @@
       "id": "studio-france-navy-ornate-diagonal-tricolour",
       "club": "France",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4022,7 +4022,7 @@
       "id": "studio-germany-2026-special-edition-black-gold",
       "club": "Germany",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4047,7 +4047,7 @@
       "id": "studio-iraq-2026-away",
       "club": "Iraq",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4071,7 +4071,7 @@
       "id": "studio-iraq-2026-home",
       "club": "Iraq",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4095,7 +4095,7 @@
       "id": "studio-italy-white-blue-trefoil-polo",
       "club": "Italy",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4118,7 +4118,7 @@
       "id": "studio-levante-2026-27-fourth-valencian-tiles",
       "club": "Levante",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4142,7 +4142,7 @@
       "id": "studio-levante-2026-27-home-sponsorless",
       "club": "Levante",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4166,7 +4166,7 @@
       "id": "studio-liverpool-black-gold-polo-turkish-airlines",
       "club": "Liverpool",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4189,7 +4189,7 @@
       "id": "studio-liverpool-yellow-black-polo-turkish-airlines",
       "club": "Liverpool",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4212,7 +4212,7 @@
       "id": "studio-mamelodi-sundowns-yellow-green-ubuntu-botho",
       "club": "Mamelodi Sundowns",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4235,7 +4235,7 @@
       "id": "studio-manchester-united-1990s-retro-red-black-vneck",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4260,7 +4260,7 @@
       "id": "studio-manchester-united-2026-27-stealth-blackout-special",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4285,7 +4285,7 @@
       "id": "studio-manchester-united-2026-27-third-cream",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4309,7 +4309,7 @@
       "id": "studio-manchester-united-2026-27-white-polo",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4333,7 +4333,7 @@
       "id": "studio-manchester-united-red-white-side-panels-polo-snapdragon",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4356,7 +4356,7 @@
       "id": "studio-manchester-united-retro-black-flame-sharp",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4381,7 +4381,7 @@
       "id": "studio-manchester-united-retro-red-black-gradient-polo",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4406,7 +4406,7 @@
       "id": "studio-manchester-united-spiderman-crimson-sharp-special",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4431,7 +4431,7 @@
       "id": "studio-manchester-united-white-red-polo-snapdragon-sleeve-patch",
       "club": "Manchester United",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4454,7 +4454,7 @@
       "id": "studio-napoli-2026-27-third-tutto-il-rosso-di-napoli",
       "club": "Napoli",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4478,7 +4478,7 @@
       "id": "studio-orlando-pirates-2026-27-home",
       "club": "Orlando Pirates",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4502,7 +4502,7 @@
       "id": "studio-orlando-pirates-2026-27-third-soweto",
       "club": "Orlando Pirates",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4526,7 +4526,7 @@
       "id": "studio-paris-saint-germain-2026-27-special-edition-paint-splatter-player-version",
       "club": "PSG",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4550,7 +4550,7 @@
       "id": "studio-paris-saint-germain-black-iridescent-centre-jordan",
       "club": "PSG",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4573,7 +4573,7 @@
       "id": "studio-paris-saint-germain-red-black-gradient-central-crest-jordan",
       "club": "PSG",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4596,7 +4596,7 @@
       "id": "studio-portugal-ronaldo-7-multicolour-graphic-polo",
       "club": "Portugal",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4619,7 +4619,7 @@
       "id": "studio-rb-leipzig-2026-27-home",
       "club": "RB Leipzig",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4643,7 +4643,7 @@
       "id": "studio-raja-club-athletic-2026-27-home-sponsorless",
       "club": "Raja Club Athletic",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4665,7 +4665,7 @@
       "id": "studio-real-madrid-black-gold-shoulder-stripes-polo",
       "club": "Real Madrid",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4688,7 +4688,7 @@
       "id": "studio-real-madrid-black-white-collar-trefoil",
       "club": "Real Madrid",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4711,7 +4711,7 @@
       "id": "studio-real-madrid-purple-aqua-gradient",
       "club": "Real Madrid",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4734,7 +4734,7 @@
       "id": "studio-real-madrid-white-gold-shoulder-stripe-trefoil",
       "club": "Real Madrid",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4779,7 +4779,7 @@
       "id": "studio-tottenham-hotspur-2026-27-third-psychic-purple",
       "club": "Tottenham Hotspur",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4803,7 +4803,7 @@
       "id": "studio-venezia-2026-27-home",
       "club": "Venezia",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4827,7 +4827,7 @@
       "id": "studio-villarreal-2026-27-away",
       "club": "Villarreal",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
@@ -4851,7 +4851,7 @@
       "id": "studio-west-ham-united-2026-27-third-bubbles",
       "club": "West Ham",
       "type": "Short Sleeve",
-      "price": null,
+      "price": 25000,
       "stock": "check",
       "sizes": {
         "S": "check",
