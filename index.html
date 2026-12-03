@@ -17,6 +17,7 @@
       <a class="brand" href="./index.html" aria-label="JR Kits home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>JR KITS</strong><small>KIT PARADISE</small></span></a>
       <nav aria-label="Main navigation"><a href="./index.html#catalogue" id="shop">Shop kits</a><a href="./index.html?collection=dar#catalogue" id="dar">Dar clubs</a><a href="./index.html?view=wardrobe" id="wardrobe-link">Wardrobe</a><button type="button" data-price>Price guide</button></nav>
       <div class="header-actions">
+        <button type="button" class="button account-trigger" id="open-account" aria-label="Open my account" aria-haspopup="dialog" aria-controls="account-dialog"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20c.4-4.1 3.3-6.5 7.5-6.5s7.1 2.4 7.5 6.5"/></svg><span>Account</span></button>
         <button class="icon search-button" id="focus-search" aria-label="Search the catalogue"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
         <button class="button dark" id="open-bag"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 3-4h11l3 4v14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM4 6h16M8 10a4 4 0 0 0 8 0"/></svg> Bag <span id="bag-count">0</span></button>
       </div>
@@ -109,6 +110,56 @@
     <span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Dar es Salaam, Tanzania</span>
     <button type="button" data-price>Price guide</button>
   </div></footer>
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <div class="account-heading">
+      <h2 id="account-title">Your JR Kits account</h2>
+      <form method="dialog"><button class="icon" aria-label="Close account">×</button></form>
+      <p id="account-summary">Save your favourite jerseys, bag and delivery details across devices.</p>
+    </div>
+    <div class="account-body">
+      <section id="account-guest" aria-label="Account access">
+        <p class="account-intro">Use your ChatGPT account to sign in or create your JR Kits profile.</p>
+        <div class="account-entry">
+          <a id="account-signin" class="button dark" target="_top">Sign in</a>
+          <a id="account-signup" class="button" target="_top">Create account</a>
+        </div>
+        <p id="account-transfer-note" hidden></p>
+      </section>
+      <div id="account-member" hidden>
+        <section id="guest-import" class="guest-import" aria-labelledby="guest-import-title" hidden>
+          <h3 id="guest-import-title">Save your guest picks?</h3>
+          <p id="guest-import-description"></p>
+          <div class="account-shortcuts">
+            <button type="button" id="confirm-guest-import" class="button dark">Save guest picks</button>
+            <button type="button" id="skip-guest-import" class="button">Skip</button>
+          </div>
+          <p id="guest-import-status" role="status"></p>
+        </section>
+        <section class="account-section" aria-labelledby="account-details-title">
+          <h3 id="account-details-title">Delivery details</h3>
+          <form id="account-profile" class="account-profile">
+            <label for="account-name">Your name<input id="account-name" name="name" autocomplete="name" maxlength="100"></label>
+            <label for="account-area">Dar delivery area<input id="account-area" name="area" autocomplete="address-level3" maxlength="120" placeholder="e.g. Sinza"></label>
+            <button type="submit" class="button dark" id="account-save">Save details</button>
+          </form>
+        </section>
+        <section class="account-section" aria-labelledby="account-saved-title">
+          <h3 id="account-saved-title">Saved items</h3>
+          <div class="account-shortcuts">
+            <a class="button" href="./index.html?view=wardrobe&amp;rack=mine">My wardrobe</a>
+            <button class="button" type="button" id="account-bag">My bag</button>
+          </div>
+        </section>
+        <section class="account-section" aria-labelledby="account-recent-title">
+          <h3 id="account-recent-title">Recently viewed</h3>
+          <p class="account-empty" id="account-recent-empty">Jerseys you open will appear here.</p>
+          <ul class="account-recent" id="account-recent"></ul>
+        </section>
+      </div>
+      <p id="account-status" role="status" aria-live="polite"></p>
+      <a class="account-signout" id="account-signout" target="_top" hidden>Sign out</a>
+    </div>
+  </dialog>
   <dialog id="price-dialog" aria-labelledby="price-title">
     <div class="dialog-head"><h2 id="price-title">KIT PRICES</h2><form method="dialog"><button class="icon" aria-label="Close price guide">×</button></form></div>
     <p class="price-sub">Price per kit, in Tanzanian shillings.</p>

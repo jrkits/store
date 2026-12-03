@@ -12,15 +12,28 @@ function save(key, data) {
   catch { /* The wardrobe is still available for this visit. */ }
 }
 
-export function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder, openKit, addLines, notify, onBag, wardrobePage, personal, specialRack }) {
+export function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder, openKit, addLines, notify, onBag, wardrobePage, personal, specialRack, memberWardrobe, onWardrobeSave }) {
   const byId = new Map(products.map(kit => [kit.id, kit]));
-  const stored = read(personalKey, {});
-  const named = typeof stored?.name === 'string' ? stored.name.slice(0, 60) : '';
-  const entries = Array.isArray(stored?.kits) ? stored.kits.filter(kit => byId.has(kit?.jerseyId)) : [];
-  const mine = {
-    name: named,
-    kits: [...new Map(entries.map(kit => [kit.jerseyId, kit])).values()],
-  };
+  function normalizedWardrobe(stored) {
+    const name = typeof stored?.name === 'string' ? stored.name.slice(0, 60) : '';
+    const entries = Array.isArray(stored?.kits) ? stored.kits.filter(kit => byId.has(kit?.jerseyId)) : [];
+    return { name, kits: [...new Map(entries.map(kit => [kit.jerseyId, {...kit}])).values()] };
+  }
+  let mine = normalizedWardrobe(memberWardrobe || read(personalKey, {}));
+  function persistMine() {
+    if (memberWardrobe) onWardrobeSave(mine);
+    else save(personalKey, mine);
+  }
+  function applyMemberWardrobe(next) {
+    const normalized = normalizedWardrobe(next);
+    if (JSON.stringify(mine) === JSON.stringify(normalized)) return;
+    mine = normalized;
+    if (wardrobePage && personal) {
+      get('wardrobe-name').value = mine.name;
+      get('wardrobe-title').textContent = currentName();
+      render();
+    }
+  }
   const available = teamOrder.filter(id => byId.has(id));
   const orderKey = specialRack ? 'jr-kits:special-order:v1' : 'jr-kits:barcelona-order:v1';
   const savedOrder = read(orderKey, []);
@@ -43,7 +56,7 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
     }
     if (entry) Object.assign(entry, line);
     else mine.kits.push(line);
-    save(personalKey, mine);
+    persistMine();
     if (wardrobePage && personal) render();
     notify(mine.kits.length >= capacity ? fullMessage : entry ? 'Wardrobe jersey updated' : 'Jersey added to your wardrobe');
     return true;
@@ -53,14 +66,15 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
     const index = mine.kits.findIndex(entry => entry.jerseyId === id);
     if (index < 0) return;
     mine.kits.splice(index, 1);
-    save(personalKey, mine);
+    persistMine();
     render();
   }
 
   function move(from, to) {
     const items = personal ? mine.kits : collectionOrder;
     items.splice(to, 0, items.splice(from, 1)[0]);
-    save(personal ? personalKey : orderKey, personal ? mine : collectionOrder);
+    if (personal) persistMine();
+    else save(orderKey, collectionOrder);
   }
 
   function syncControls() {
@@ -271,7 +285,7 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
   });
   window.addEventListener('pointerup', event => endDrag(event, true));
 
-  if (!wardrobePage) return { pin, remove, fullMessage };
+  if (!wardrobePage) return { pin, remove, fullMessage, applyMemberWardrobe };
 
   if (specialRack) {
     get('wardrobe-title').textContent='The Special Jersey Wardrobe';
@@ -299,7 +313,12 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
       mine.name = name.value;
       get('rack-name').textContent = currentName();
       get('wardrobe-title').textContent = currentName();
-      save(personalKey, mine);
+      if (!memberWardrobe) persistMine();
+    };
+    if (memberWardrobe) name.onchange = () => {
+      mine.name = name.value.trim();
+      name.value = mine.name;
+      persistMine();
     };
 
     const picker = get('pick-dialog');
@@ -348,5 +367,5 @@ export function setupWardrobe({ get, element, button, photo, products, sizes, te
     };
   }
   render();
-  return { pin, remove, fullMessage };
+  return { pin, remove, fullMessage, applyMemberWardrobe };
 }

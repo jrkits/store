@@ -1,5 +1,6 @@
 (() => {
 "use strict";
+const setupWardrobe = (() => {
 const capacity = 15;
 const fullMessage = 'Wardrobe full · 15 jerseys. Remove a jersey to add another.';
 const personalKey = 'jr-kits:wardrobe:v1';
@@ -14,15 +15,28 @@ function save(key, data) {
   catch { /* The wardrobe is still available for this visit. */ }
 }
 
-function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder, openKit, addLines, notify, onBag, wardrobePage, personal, specialRack }) {
+function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder, openKit, addLines, notify, onBag, wardrobePage, personal, specialRack, memberWardrobe, onWardrobeSave }) {
   const byId = new Map(products.map(kit => [kit.id, kit]));
-  const stored = read(personalKey, {});
-  const named = typeof stored?.name === 'string' ? stored.name.slice(0, 60) : '';
-  const entries = Array.isArray(stored?.kits) ? stored.kits.filter(kit => byId.has(kit?.jerseyId)) : [];
-  const mine = {
-    name: named,
-    kits: [...new Map(entries.map(kit => [kit.jerseyId, kit])).values()],
-  };
+  function normalizedWardrobe(stored) {
+    const name = typeof stored?.name === 'string' ? stored.name.slice(0, 60) : '';
+    const entries = Array.isArray(stored?.kits) ? stored.kits.filter(kit => byId.has(kit?.jerseyId)) : [];
+    return { name, kits: [...new Map(entries.map(kit => [kit.jerseyId, {...kit}])).values()] };
+  }
+  let mine = normalizedWardrobe(memberWardrobe || read(personalKey, {}));
+  function persistMine() {
+    if (memberWardrobe) onWardrobeSave(mine);
+    else save(personalKey, mine);
+  }
+  function applyMemberWardrobe(next) {
+    const normalized = normalizedWardrobe(next);
+    if (JSON.stringify(mine) === JSON.stringify(normalized)) return;
+    mine = normalized;
+    if (wardrobePage && personal) {
+      get('wardrobe-name').value = mine.name;
+      get('wardrobe-title').textContent = currentName();
+      render();
+    }
+  }
   const available = teamOrder.filter(id => byId.has(id));
   const orderKey = specialRack ? 'jr-kits:special-order:v1' : 'jr-kits:barcelona-order:v1';
   const savedOrder = read(orderKey, []);
@@ -45,7 +59,7 @@ function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder
     }
     if (entry) Object.assign(entry, line);
     else mine.kits.push(line);
-    save(personalKey, mine);
+    persistMine();
     if (wardrobePage && personal) render();
     notify(mine.kits.length >= capacity ? fullMessage : entry ? 'Wardrobe jersey updated' : 'Jersey added to your wardrobe');
     return true;
@@ -55,14 +69,15 @@ function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder
     const index = mine.kits.findIndex(entry => entry.jerseyId === id);
     if (index < 0) return;
     mine.kits.splice(index, 1);
-    save(personalKey, mine);
+    persistMine();
     render();
   }
 
   function move(from, to) {
     const items = personal ? mine.kits : collectionOrder;
     items.splice(to, 0, items.splice(from, 1)[0]);
-    save(personal ? personalKey : orderKey, personal ? mine : collectionOrder);
+    if (personal) persistMine();
+    else save(orderKey, collectionOrder);
   }
 
   function syncControls() {
@@ -273,7 +288,7 @@ function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder
   });
   window.addEventListener('pointerup', event => endDrag(event, true));
 
-  if (!wardrobePage) return { pin, remove, fullMessage };
+  if (!wardrobePage) return { pin, remove, fullMessage, applyMemberWardrobe };
 
   if (specialRack) {
     get('wardrobe-title').textContent='The Special Jersey Wardrobe';
@@ -301,7 +316,12 @@ function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder
       mine.name = name.value;
       get('rack-name').textContent = currentName();
       get('wardrobe-title').textContent = currentName();
-      save(personalKey, mine);
+      if (!memberWardrobe) persistMine();
+    };
+    if (memberWardrobe) name.onchange = () => {
+      mine.name = name.value.trim();
+      name.value = mine.name;
+      persistMine();
     };
 
     const picker = get('pick-dialog');
@@ -350,8 +370,414 @@ function setupWardrobe({ get, element, button, photo, products, sizes, teamOrder
     };
   }
   render();
-  return { pin, remove, fullMessage };
+  return { pin, remove, fullMessage, applyMemberWardrobe };
 }
+
+return setupWardrobe;
+})();
+const setupAccountClient = (() => {
+const accountOrigin = 'https://jr-kits-dar-matchday.lovelyaura32.chatgpt.site';
+const accountHost = location.origin === accountOrigin;
+const pendingGuestKey = 'jr-kits:sign-in-selection';
+function sameValue(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(key => Object.hasOwn(b, key) && sameValue(a[key], b[key]));
+}
+
+function safeGuestSelection(selection) {
+  const lines = (list, limit, bag) => !Array.isArray(list) ? [] : list.slice(0, limit)
+    .filter(line => line && typeof line.jerseyId === 'string' && line.jerseyId.length <= 160)
+    .map(line => ({
+      jerseyId: line.jerseyId, size: String(line.size || '').slice(0, 10),
+      printName: String(line.printName || '').slice(0, 25),
+      printNumber: /^\d{1,2}$/.test(line.printNumber) ? String(line.printNumber) : '',
+      ...(bag ? {quantity: Math.max(1, Math.min(99, Number(line.quantity) || 1))} : {}),
+    }));
+  return {
+    cart: lines(selection?.cart, 100, true),
+    wardrobe: {name: String(selection?.wardrobe?.name || '').slice(0, 60), kits: lines(selection?.wardrobe?.kits, 15, false)},
+  };
+}
+
+function mergeGuestSelection(member, guest) {
+  // Import missing lines and saved quantities once, even after a repeated sign-in.
+  const cart = structuredClone(member.cart);
+  for (const line of guest.cart) {
+    const found = cart.find(item => ['jerseyId','size','printName','printNumber'].every(key => item[key] === line[key]));
+    if (found) found.quantity = Math.max(found.quantity, line.quantity);
+    else if (cart.length < 100) cart.push(line);
+  }
+  const wardrobe = structuredClone(member.wardrobe);
+  for (const line of guest.wardrobe.kits) {
+    if (wardrobe.kits.length < 15 && !wardrobe.kits.some(item => item.jerseyId === line.jerseyId)) wardrobe.kits.push(line);
+  }
+  if (!wardrobe.name) wardrobe.name = guest.wardrobe.name;
+  return {cart, wardrobe};
+}
+
+async function setupAccountClient({guestSelection, onUpdate, onStatus}) {
+  let current = null;
+  let unavailable = '';
+  const queue = [];
+  let writing = false;
+  let refreshing = false;
+  const landing = new URL(location.href);
+  const join = landing.searchParams.get('join');
+  const requestedMode = ['login','create'].includes(join) ? join : '';
+  if (accountHost && requestedMode) {
+    let selection = null;
+    if (landing.hash.startsWith('#selection=')) {
+      try {
+        const text = decodeURIComponent(landing.hash.slice(11));
+        if (text.length <= 50000) selection = safeGuestSelection(JSON.parse(text));
+      } catch { /* Guest data is optional. */ }
+    }
+    history.replaceState(null, '', '/?join=' + requestedMode);
+    try {
+      sessionStorage.removeItem(pendingGuestKey);
+      if (selection) sessionStorage.setItem(pendingGuestKey, JSON.stringify(selection));
+    } catch { /* Sign-in works with storage disabled. */ }
+  }
+
+  function authUrl(mode) {
+    const url = new URL('/', accountOrigin);
+    url.searchParams.set('join', mode === 'create' ? 'create' : 'login');
+    const guest = safeGuestSelection(guestSelection());
+    if (guest.cart.length || guest.wardrobe.kits.length || guest.wardrobe.name) {
+      url.hash = 'selection=' + encodeURIComponent(JSON.stringify(guest));
+    }
+    return url.href;
+  }
+
+  const request = (init = {}) => fetch('/api/account', {
+    credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(9000), ...init,
+  });
+  async function loadMember() {
+    const response = await request();
+    if (!response.ok) throw new Error('Your account could not be loaded. Refresh to try again.');
+    const data = await response.json();
+    if (typeof data.signedIn !== 'boolean') throw new Error('Account service unavailable.');
+    return data.signedIn ? data : null;
+  }
+  if (accountHost) {
+    try { current = await loadMember(); }
+    catch { unavailable = 'Accounts are temporarily unavailable. Refresh to try again. You can still shop as a guest.'; }
+    if (requestedMode && !unavailable) {
+      const returnTo = '/?account=' + requestedMode;
+      if (!current) location.replace('/signin-with-chatgpt?return_to=' + encodeURIComponent(returnTo));
+      else history.replaceState(null, '', returnTo);
+    }
+    if (current && new URLSearchParams(location.search).get('account') === 'create') {
+      try {
+        const response = await request({
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({version:current.version}),
+        });
+        if (!response.ok) throw new Error('Registration failed.');
+        const created = await response.json();
+        if (!created.signedIn || created.email !== current.email) throw new Error('Session changed.');
+        current = created;
+      } catch {
+        unavailable = 'Your profile could not be created. Refresh this page to retry.';
+      }
+    }
+  }
+
+  function projected() {
+    if (!current) return null;
+    const view = {...current};
+    for (const job of queue) view[job.field] = job.value;
+    return view;
+  }
+  function pendingWarning(event) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+  async function persist(job) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (!current) throw new Error('Please sign in again to save this change.');
+      if (sameValue(current[job.field], job.value)) return;
+      if (!sameValue(current[job.field], job.base)) {
+        throw new Error('This changed on another device. The latest version is shown. Please apply your change again.');
+      }
+      const response = await request({
+        method:'PATCH', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({field:job.field,value:job.value,version:current.version}),
+        keepalive:true,
+      });
+      if (response.status === 401) {
+        current = null;
+        throw new Error('Your session ended. Please sign in again.');
+      }
+      if (response.status !== 409 && !response.ok) throw new Error('Your change could not be saved. Please try again.');
+      const account = await response.json();
+      if (!account.signedIn || current.email !== account.email) {
+        current = null;
+        throw new Error('Your session changed. Refresh before editing your account.');
+      }
+      current = account;
+      if (response.ok) return;
+    }
+    throw new Error('Your account was updated elsewhere. Please try again.');
+  }
+  async function drain() {
+    if (writing) return;
+    writing = true;
+    while (queue.length) {
+      const job = queue[0];
+      try {
+        await persist(job);
+        job.resolve();
+      } catch (issue) {
+        const error = issue instanceof Error ? issue : new Error('Your change could not be saved.');
+        job.reject(error);
+        onStatus(error.message);
+      }
+      queue.shift();
+      onUpdate(projected());
+    }
+    writing = false;
+    removeEventListener('beforeunload', pendingWarning);
+  }
+  function write(field, value) {
+    const view = projected();
+    if (!view) return Promise.reject(new Error('Sign in to save changes.'));
+    const base = view[field];
+    if (sameValue(base, value)) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      queue.push({field, base:structuredClone(base), value:structuredClone(value), resolve, reject});
+      addEventListener('beforeunload', pendingWarning);
+      void drain();
+    });
+  }
+  async function refresh() {
+    if (!accountHost || writing || refreshing || document.hidden) return;
+    refreshing = true;
+    try {
+      const previous = current;
+      const updated = await loadMember();
+      if (previous !== current || writing) return;
+      if (previous?.email !== updated?.email || Boolean(previous) !== Boolean(updated)) {
+        location.reload();
+        return;
+      }
+      if (updated && updated.version !== previous.version) {
+        current = updated;
+        onUpdate(projected());
+      }
+    } catch { /* Retry when the page next receives focus. */ }
+    finally { refreshing = false; }
+  }
+  addEventListener('pageshow', event => { if (event.persisted) void refresh(); });
+  addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', refresh);
+
+  function guestImport() {
+    if (!current || unavailable || !['login','create'].includes(new URLSearchParams(location.search).get('account'))) return null;
+    let guest;
+    try { guest = JSON.parse(sessionStorage.getItem(pendingGuestKey)); } catch { return null; }
+    if (!guest) return null;
+    guest = safeGuestSelection(guest);
+    const clear = () => { try { sessionStorage.removeItem(pendingGuestKey); } catch {} };
+    return {
+      cartCount: guest.cart.length, wardrobeCount: guest.wardrobe.kits.length,
+      onSkip: clear,
+      async onImport() {
+        const merged = mergeGuestSelection(current, guest);
+        await write('cart', merged.cart);
+        await write('wardrobe', merged.wardrobe);
+        clear();
+      },
+    };
+  }
+
+  return {
+    get member() { return projected(); },
+    unavailable, write, guestImport, authUrl,
+    signOutUrl: accountOrigin + '/signout-with-chatgpt?return_to=%2F',
+  };
+}
+
+return setupAccountClient;
+})();
+const setupAccountUI = (() => {
+// The shop supplies identity, saved data and the hosted sign-in destinations.
+function setupAccountUI({ account, products, openKit, openBag, onProfile, authUrl, signOutUrl, guestTransferNote }) {
+  const get = id => document.getElementById(id);
+  const dialog = get('account-dialog');
+  const profileForm = get('account-profile');
+  const nameInput = get('account-name');
+  const areaInput = get('account-area');
+  const saveButton = get('account-save');
+  const recentList = get('account-recent');
+  const kits = new Map(products.map(kit => [kit.id, kit]));
+  let current;
+  let dirty = false;
+  let saving = false;
+  let unavailable = '';
+  let pendingImport;
+
+  function setStatus(message = '') {
+    get('account-status').textContent = message;
+  }
+
+  function setLink(link, url) {
+    if (url) {
+      link.href = url;
+      link.removeAttribute('aria-disabled');
+    } else {
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function updateLinks() {
+    if (current) {
+      setLink(get('account-signout'), typeof signOutUrl === 'function' ? signOutUrl() : signOutUrl);
+    } else {
+      setLink(get('account-signin'), !unavailable && authUrl('login'));
+      setLink(get('account-signup'), !unavailable && authUrl('create'));
+      const note = get('account-transfer-note');
+      note.textContent = guestTransferNote?.() || '';
+      note.hidden = !note.textContent;
+    }
+  }
+
+  function recentItem(kit) {
+    const item = document.createElement('li');
+    const control = document.createElement('button');
+    control.type = 'button';
+    const imagePath = kit.tile || kit.image;
+    if (imagePath) {
+      const thumb = document.createElement('img');
+      thumb.src = '.' + imagePath;
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      control.append(thumb);
+    }
+    const team = document.createElement('strong');
+    team.textContent = kit.club;
+    const variant = document.createElement('span');
+    variant.textContent = kit.subtitle;
+    control.append(team, variant);
+    control.onclick = () => {
+      dialog.close();
+      openKit(kit);
+    };
+    item.append(control);
+    return item;
+  }
+
+  function update(nextAccount) {
+    if (!nextAccount || nextAccount.email !== current?.email) {
+      dirty = false;
+      pendingImport = null;
+      get('guest-import').hidden = true;
+      setStatus();
+    }
+    current = nextAccount;
+    unavailable = '';
+    updateLinks();
+    get('account-guest').hidden = Boolean(current);
+    get('account-member').hidden = !current;
+    get('account-signout').hidden = !current;
+    get('account-title').textContent = current ? 'My account' : 'Your JR Kits account';
+    get('account-summary').textContent = current
+      ? current.email || 'Signed in to JR Kits'
+      : 'Save your favourite jerseys, bag and delivery details across devices.';
+    if (!dirty) {
+      nameInput.value = current?.profile?.name || '';
+      areaInput.value = current?.profile?.area || '';
+    }
+    const recent = (current?.recent || []).map(entry => kits.get(entry?.jerseyId || entry)).filter(Boolean);
+    recentList.replaceChildren(...recent.map(recentItem));
+    get('account-recent-empty').hidden = recent.length > 0;
+  }
+
+  function show() {
+    updateLinks();
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function setUnavailable(message) {
+    unavailable = message;
+    updateLinks();
+    setStatus(message);
+  }
+
+  function offerGuestImport(offer) {
+    if (!current || !offer) return;
+    pendingImport = offer;
+    const parts = [];
+    if (offer.cartCount) parts.push(offer.cartCount + (offer.cartCount === 1 ? ' bag selection' : ' bag selections'));
+    if (offer.wardrobeCount) parts.push(offer.wardrobeCount + (offer.wardrobeCount === 1 ? ' wardrobe jersey' : ' wardrobe jerseys'));
+    get('guest-import-description').textContent = 'Add ' + parts.join(' and ') + ' to this account.';
+    get('guest-import-status').textContent = '';
+    get('guest-import').hidden = !parts.length;
+    get('confirm-guest-import').disabled = get('skip-guest-import').disabled = false;
+  }
+
+  async function resolveGuestImport(savePicks) {
+    const offer = pendingImport;
+    const confirm = get('confirm-guest-import');
+    const skip = get('skip-guest-import');
+    const status = get('guest-import-status');
+    if (!offer || confirm.disabled) return;
+    confirm.disabled = skip.disabled = true;
+    status.textContent = savePicks ? 'Saving picks…' : '';
+    try {
+      await (savePicks ? offer.onImport() : offer.onSkip());
+      if (pendingImport !== offer) return;
+      pendingImport = null;
+      get('guest-import').hidden = true;
+      setStatus(savePicks ? 'Your guest picks are saved.' : 'Guest picks skipped.');
+      nameInput.focus();
+    } catch (error) {
+      if (pendingImport === offer) status.textContent = error.message || 'Please try again.';
+    } finally {
+      if (pendingImport === offer) confirm.disabled = skip.disabled = false;
+    }
+  }
+
+  get('open-account').onclick = show;
+  get('confirm-guest-import').onclick = () => resolveGuestImport(true);
+  get('skip-guest-import').onclick = () => resolveGuestImport(false);
+  get('account-bag').onclick = () => {
+    dialog.close();
+    openBag();
+  };
+  profileForm.oninput = () => { dirty = true; };
+  profileForm.onsubmit = async event => {
+    event.preventDefault();
+    if (saving || !current) return;
+    const profile = { name: nameInput.value.trim(), area: areaInput.value.trim() };
+    saving = true;
+    saveButton.disabled = true;
+    setStatus('Saving details…');
+    try {
+      await onProfile(profile);
+      if (nameInput.value.trim() === profile.name && areaInput.value.trim() === profile.area) {
+        dirty = false;
+        nameInput.value = profile.name;
+        areaInput.value = profile.area;
+      }
+      setStatus('Your delivery details are saved.');
+    } catch (error) {
+      setStatus(error.message || 'Could not save your details. Please try again.');
+    } finally {
+      saving = false;
+      saveButton.disabled = false;
+    }
+  };
+  update(account);
+  return { update, show, setStatus, setUnavailable, offerGuestImport };
+}
+
+return setupAccountUI;
+})();
+
 
 
 
@@ -425,7 +851,20 @@ async function start() {
   const bagDialog = get('bag-dialog');
   let category = 'All';
   let limit = pageSize;
-  let cart = readCart();
+  let wardrobe;
+  let accountUi;
+  function guestSelection() {
+    let storedWardrobe;
+    try { storedWardrobe = JSON.parse(localStorage.getItem('jr-kits:wardrobe:v1')); } catch { /* Optional on this device. */ }
+    return {cart: readCart(), wardrobe: storedWardrobe};
+  }
+  const accountClient = await setupAccountClient({
+    guestSelection,
+    onUpdate: applyAccount,
+    onStatus: message => { accountUi?.setStatus(message); notify(message); },
+  });
+  const memberShopping = Boolean(accountClient.member);
+  let cart = memberShopping ? validCart(accountClient.member.cart) : readCart();
   let slide = 0;
   let timer;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -434,14 +873,18 @@ async function start() {
   function readCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      return Array.isArray(saved) ? saved.filter(line => {
-        const kit = byId.get(line?.jerseyId);
-        return kit && sizes.includes(line.size) && kit.sizes[line.size] !== 'out'
-          && Number.isSafeInteger(line.quantity) && line.quantity > 0 && line.quantity <= 99;
-      }).map(line => ({ ...line, ...normalizePrint(line) })) : [];
+      return validCart(saved);
     } catch {
       return [];
     }
+  }
+
+  function validCart(saved) {
+    return Array.isArray(saved) ? saved.filter(line => {
+      const kit = byId.get(line?.jerseyId);
+      return kit && sizes.includes(line.size) && kit.sizes[line.size] !== 'out'
+        && Number.isSafeInteger(line.quantity) && line.quantity > 0 && line.quantity <= 99;
+    }).map(line => ({ ...line, ...normalizePrint(line) })) : [];
   }
 
   function normalizePrint(line) {
@@ -470,7 +913,11 @@ async function start() {
   }
 
   function saveCart() {
-    try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch { /* Storage can be blocked. */ }
+    if (memberShopping) {
+      void accountClient.write('cart', cart).catch(() => {});
+    } else {
+      try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch { /* Storage can be blocked. */ }
+    }
     updateBagCount();
   }
 
@@ -728,6 +1175,11 @@ async function start() {
   }
 
   function openKit(kit, entry) {
+    const member = accountClient.member;
+    if (member && member.recent[0] !== kit.id) {
+      const recent = [kit.id, ...member.recent.filter(id => id !== kit.id)].slice(0, 12);
+      void accountClient.write('recent', recent).catch(() => {});
+    }
     let selected = sizes.includes(entry?.size) && kit.sizes[entry.size] !== 'out' ? entry.size : kit.sizes.L !== 'out' ? 'L' : sizes.find(size => kit.sizes[size] !== 'out') ?? 'L';
     get('detail-title').textContent = kit.club + ' · ' + kit.subtitle;
     const body = get('detail-body');
@@ -994,8 +1446,50 @@ async function start() {
     }
   };
 
-  const wardrobe = setupWardrobe({ get, element, button, photo, products, sizes, specialRack, teamOrder: specialRack ? catalogue.wardrobes.Special : catalogue.wardrobes.Barcelona, openKit, addLines,
-    notify, onBag: openBag, wardrobePage, personal });
+  wardrobe = setupWardrobe({ get, element, button, photo, products, sizes, specialRack, teamOrder: specialRack ? catalogue.wardrobes.Special : catalogue.wardrobes.Barcelona, openKit, addLines,
+    notify, onBag: openBag, wardrobePage, personal,
+    memberWardrobe: accountClient.member?.wardrobe,
+    onWardrobeSave: next => accountClient.write('wardrobe', next).catch(() => {}),
+  });
+  let appliedProfile;
+  function applyAccount(account) {
+    if (!account && memberShopping) {
+      // A signed-out customer must never inherit the previous customer's view.
+      location.reload();
+      return;
+    }
+    accountUi?.update(account);
+    if (!account) return;
+    const nextCart = validCart(account.cart);
+    if (JSON.stringify(nextCart) !== JSON.stringify(cart)) {
+      cart = nextCart;
+      updateBagCount();
+      if (bagDialog.open) renderBag();
+    }
+    wardrobe?.applyMemberWardrobe(account.wardrobe);
+    if (JSON.stringify(appliedProfile) !== JSON.stringify(account.profile)) {
+      appliedProfile = account.profile;
+      get('customer').value = account.profile.name;
+      get('area').value = account.profile.area;
+      if (bagDialog.open) updateCheckout();
+    }
+  }
+  accountUi = setupAccountUI({
+    account: accountClient.member, products, openKit, openBag,
+    onProfile: profile => accountClient.write('profile', profile),
+    authUrl: accountClient.authUrl, signOutUrl: accountClient.signOutUrl,
+    guestTransferNote: () => {
+      const guest = guestSelection();
+      return guest.cart.length || guest.wardrobe?.kits?.length || guest.wardrobe?.name
+        ? 'You can choose to add this device’s bag and wardrobe to your account after sign-in.'
+        : '';
+    },
+  });
+  applyAccount(accountClient.member);
+  if (accountClient.unavailable) accountUi.setUnavailable(accountClient.unavailable);
+  if (new URLSearchParams(location.search).has('account')) accountUi.show();
+  const guestImport = accountClient.guestImport();
+  if (guestImport) accountUi.offerGuestImport(guestImport);
   updateBagCount();
   if (!wardrobePage) {
     const candidates = products.filter(kit => kit.image && kit.stock !== 'out');

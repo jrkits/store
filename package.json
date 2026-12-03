@@ -1,0 +1,7 @@
+{
+  "name": "jr-kits-storefront",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build-store.py && python3 scripts/prepare-hosted-download.py && python3 scripts/build-account-site.py"
+  }
+}

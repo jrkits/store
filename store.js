@@ -1,4 +1,6 @@
 import { setupWardrobe } from './wardrobe.js';
+import { setupAccountClient } from './assets/account/account-client.js';
+import { setupAccountUI } from './assets/account/account-ui.js';
 
 const page = new URLSearchParams(location.search);
 const wardrobePage = page.get('view') === 'wardrobe';
@@ -72,7 +74,20 @@ async function start() {
   const bagDialog = get('bag-dialog');
   let category = 'All';
   let limit = pageSize;
-  let cart = readCart();
+  let wardrobe;
+  let accountUi;
+  function guestSelection() {
+    let storedWardrobe;
+    try { storedWardrobe = JSON.parse(localStorage.getItem('jr-kits:wardrobe:v1')); } catch { /* Optional on this device. */ }
+    return {cart: readCart(), wardrobe: storedWardrobe};
+  }
+  const accountClient = await setupAccountClient({
+    guestSelection,
+    onUpdate: applyAccount,
+    onStatus: message => { accountUi?.setStatus(message); notify(message); },
+  });
+  const memberShopping = Boolean(accountClient.member);
+  let cart = memberShopping ? validCart(accountClient.member.cart) : readCart();
   let slide = 0;
   let timer;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,14 +96,18 @@ async function start() {
   function readCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      return Array.isArray(saved) ? saved.filter(line => {
-        const kit = byId.get(line?.jerseyId);
-        return kit && sizes.includes(line.size) && kit.sizes[line.size] !== 'out'
-          && Number.isSafeInteger(line.quantity) && line.quantity > 0 && line.quantity <= 99;
-      }).map(line => ({ ...line, ...normalizePrint(line) })) : [];
+      return validCart(saved);
     } catch {
       return [];
     }
+  }
+
+  function validCart(saved) {
+    return Array.isArray(saved) ? saved.filter(line => {
+      const kit = byId.get(line?.jerseyId);
+      return kit && sizes.includes(line.size) && kit.sizes[line.size] !== 'out'
+        && Number.isSafeInteger(line.quantity) && line.quantity > 0 && line.quantity <= 99;
+    }).map(line => ({ ...line, ...normalizePrint(line) })) : [];
   }
 
   function normalizePrint(line) {
@@ -117,7 +136,11 @@ async function start() {
   }
 
   function saveCart() {
-    try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch { /* Storage can be blocked. */ }
+    if (memberShopping) {
+      void accountClient.write('cart', cart).catch(() => {});
+    } else {
+      try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch { /* Storage can be blocked. */ }
+    }
     updateBagCount();
   }
 
@@ -375,6 +398,11 @@ async function start() {
   }
 
   function openKit(kit, entry) {
+    const member = accountClient.member;
+    if (member && member.recent[0] !== kit.id) {
+      const recent = [kit.id, ...member.recent.filter(id => id !== kit.id)].slice(0, 12);
+      void accountClient.write('recent', recent).catch(() => {});
+    }
     let selected = sizes.includes(entry?.size) && kit.sizes[entry.size] !== 'out' ? entry.size : kit.sizes.L !== 'out' ? 'L' : sizes.find(size => kit.sizes[size] !== 'out') ?? 'L';
     get('detail-title').textContent = kit.club + ' · ' + kit.subtitle;
     const body = get('detail-body');
@@ -641,8 +669,50 @@ async function start() {
     }
   };
 
-  const wardrobe = setupWardrobe({ get, element, button, photo, products, sizes, specialRack, teamOrder: specialRack ? catalogue.wardrobes.Special : catalogue.wardrobes.Barcelona, openKit, addLines,
-    notify, onBag: openBag, wardrobePage, personal });
+  wardrobe = setupWardrobe({ get, element, button, photo, products, sizes, specialRack, teamOrder: specialRack ? catalogue.wardrobes.Special : catalogue.wardrobes.Barcelona, openKit, addLines,
+    notify, onBag: openBag, wardrobePage, personal,
+    memberWardrobe: accountClient.member?.wardrobe,
+    onWardrobeSave: next => accountClient.write('wardrobe', next).catch(() => {}),
+  });
+  let appliedProfile;
+  function applyAccount(account) {
+    if (!account && memberShopping) {
+      // A signed-out customer must never inherit the previous customer's view.
+      location.reload();
+      return;
+    }
+    accountUi?.update(account);
+    if (!account) return;
+    const nextCart = validCart(account.cart);
+    if (JSON.stringify(nextCart) !== JSON.stringify(cart)) {
+      cart = nextCart;
+      updateBagCount();
+      if (bagDialog.open) renderBag();
+    }
+    wardrobe?.applyMemberWardrobe(account.wardrobe);
+    if (JSON.stringify(appliedProfile) !== JSON.stringify(account.profile)) {
+      appliedProfile = account.profile;
+      get('customer').value = account.profile.name;
+      get('area').value = account.profile.area;
+      if (bagDialog.open) updateCheckout();
+    }
+  }
+  accountUi = setupAccountUI({
+    account: accountClient.member, products, openKit, openBag,
+    onProfile: profile => accountClient.write('profile', profile),
+    authUrl: accountClient.authUrl, signOutUrl: accountClient.signOutUrl,
+    guestTransferNote: () => {
+      const guest = guestSelection();
+      return guest.cart.length || guest.wardrobe?.kits?.length || guest.wardrobe?.name
+        ? 'You can choose to add this device’s bag and wardrobe to your account after sign-in.'
+        : '';
+    },
+  });
+  applyAccount(accountClient.member);
+  if (accountClient.unavailable) accountUi.setUnavailable(accountClient.unavailable);
+  if (new URLSearchParams(location.search).has('account')) accountUi.show();
+  const guestImport = accountClient.guestImport();
+  if (guestImport) accountUi.offerGuestImport(guestImport);
   updateBagCount();
   if (!wardrobePage) {
     const candidates = products.filter(kit => kit.image && kit.stock !== 'out');
