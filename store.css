@@ -258,3 +258,13 @@ footer { background:#102f24;color:white }
   .header-actions { gap: 3px; }
   .header-actions .account-trigger { min-width: 34px; }
 }
+
+.group-invite { display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border-radius:16px; background:#102b24; color:white; margin-block:12px 32px; }
+.group-invite img { display:block; width:100%; height:100%; max-height:350px; object-fit:cover; }
+.group-invite-copy { align-self:center; padding:clamp(24px,4vw,58px); }
+.group-invite h2 { margin:0; max-width:14ch; font-size:clamp(1.8rem,3.5vw,3.2rem); line-height:1.05; letter-spacing:-.04em; }
+.group-invite p { max-width:38ch; margin:14px 0 20px; line-height:1.5; color:#e2eae5; }
+@media (max-width:720px) {
+  .group-invite { grid-template-columns:1fr; }
+  .group-invite img { height:auto; aspect-ratio:16/9; }
+}

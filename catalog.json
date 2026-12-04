@@ -1,6 +1,17 @@
 {
   "hero": [
     {
+      "img": "/assets/collection-art/matchday-chat.webp",
+      "mobileImg": "/assets/collection-art/matchday-chat-mobile.webp",
+      "title": "Join the matchday chat",
+      "tag": "JR Kits on WhatsApp",
+      "text": "Talk jerseys with fans in Dar and see what’s new at JR Kits.",
+      "cta": "Join the WhatsApp group",
+      "theme": "matchday-chat",
+      "alt": "Three football fans looking at a phone together in the stands",
+      "href": "https://chat.whatsapp.com/HEnTFbJv0jf49E1cNbdL9f"
+    },
+    {
       "img": "/assets/collection-art/dar.webp",
       "title": "The Dar derby",
       "tag": "Dar es Salaam",
@@ -125,6 +136,17 @@
       "alt": "AC Milan and AS Monaco shirts",
       "category": "Club Kits",
       "mobileImg": "/assets/collection-art/club-mobile.webp"
+    },
+    {
+      "img": "/assets/collection-art/kit-talk.webp",
+      "mobileImg": "/assets/collection-art/kit-talk-mobile.webp",
+      "title": "Which kit would you pick?",
+      "tag": "JR Kits on WhatsApp",
+      "text": "Red or green for matchday? Share your pick with the JR Kits WhatsApp group.",
+      "cta": "Join the WhatsApp group",
+      "theme": "kit-talk",
+      "alt": "Red and green football shirts laid out beside a football",
+      "href": "https://chat.whatsapp.com/HEnTFbJv0jf49E1cNbdL9f"
     },
     {
       "img": "/assets/collection-art/international.webp",
