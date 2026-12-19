@@ -274,6 +274,106 @@
   ],
   "products": [
     {
+      "id": "studio-toluca-red-white-piping",
+      "club": "Deportivo Toluca",
+      "type": "Short Sleeve",
+      "price": 25000,
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "subtitle": "Red & White Piped Collar",
+      "side": null,
+      "badge": "Jersey",
+      "category": "Club Kits",
+      "vintage": false,
+      "newPhotos": true,
+      "image": "/assets/stock-studio/toluca-red-white-piping-front.webp",
+      "tile": "/assets/stock-studio/toluca-red-white-piping-tile.webp",
+      "backImage": "/assets/stock-studio/toluca-red-white-piping-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/studio-toluca-red-white-piping.webp"
+    },
+    {
+      "id": "studio-arsenal-green-cream-wreath",
+      "club": "Arsenal",
+      "type": "Short Sleeve",
+      "price": 25000,
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "subtitle": "Green & Cream Wreath",
+      "side": "Special",
+      "badge": "Special",
+      "category": "Special / Retro",
+      "vintage": false,
+      "newPhotos": true,
+      "image": "/assets/stock-studio/arsenal-green-cream-wreath-front.webp",
+      "tile": "/assets/stock-studio/arsenal-green-cream-wreath-tile.webp",
+      "backImage": "/assets/stock-studio/arsenal-green-cream-wreath-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/studio-arsenal-green-cream-wreath.webp"
+    },
+    {
+      "id": "studio-liverpool-black-white-axa",
+      "club": "Liverpool",
+      "type": "Training Kit",
+      "price": 25000,
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "subtitle": "Black & White AXA Training Shirt",
+      "side": null,
+      "badge": "Training",
+      "category": "Training Kits",
+      "vintage": false,
+      "newPhotos": true,
+      "image": "/assets/stock-studio/liverpool-black-white-axa-front.webp",
+      "tile": "/assets/stock-studio/liverpool-black-white-axa-tile.webp",
+      "backImage": "/assets/stock-studio/liverpool-black-white-axa-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/studio-liverpool-black-white-axa.webp"
+    },
+    {
+      "id": "studio-toluca-orange-black-polo",
+      "club": "Deportivo Toluca",
+      "type": "Short Sleeve",
+      "price": 25000,
+      "stock": "check",
+      "sizes": {
+        "S": "check",
+        "M": "check",
+        "L": "check",
+        "XL": "check",
+        "XXL": "check"
+      },
+      "subtitle": "Orange & Black Polo",
+      "side": null,
+      "badge": "Jersey",
+      "category": "Club Kits",
+      "vintage": false,
+      "newPhotos": true,
+      "image": "/assets/stock-studio/toluca-orange-black-polo-front.webp",
+      "tile": "/assets/stock-studio/toluca-orange-black-polo-tile.webp",
+      "backImage": "/assets/stock-studio/toluca-orange-black-polo-back.webp",
+      "backLabel": "Back · studio reconstruction",
+      "rackImage": "/assets/wardrobe-studio/studio-toluca-orange-black-polo.webp"
+    },
+    {
       "id": "studio-fc-barcelona-spider-concept",
       "club": "Barcelona",
       "type": "Short Sleeve",
@@ -7546,7 +7646,8 @@
     "PSG": "Paris Saint-Germain",
     "MC Alger": "MCA Mouloudia Club Alger",
     "Boca Juniors": "CABJ",
-    "River Plate": "CARP"
+    "River Plate": "CARP",
+    "Deportivo Toluca": "Toluca FC Diablos Rojos"
   },
   "phone": "255763760220",
   "kitTypes": [
@@ -7631,6 +7732,7 @@
     "Club America",
     "Como 1907",
     "Corinthians",
+    "Deportivo Toluca",
     "Eintracht Frankfurt",
     "Everton",
     "FC Metz",
@@ -7765,7 +7867,8 @@
       "studio-manchester-united-spiderman-crimson-sharp-special",
       "studio-paris-saint-germain-2026-27-special-edition-paint-splatter-player-version",
       "studio-fc-barcelona-spider-concept",
-      "studio-river-plate-black-eqt"
+      "studio-river-plate-black-eqt",
+      "studio-arsenal-green-cream-wreath"
     ]
   }
 }
